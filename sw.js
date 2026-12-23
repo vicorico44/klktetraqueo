@@ -1,9 +1,9 @@
 /* Service worker mínimo de OSRS Life Tracker.
    Cachea el shell de la app para poder abrirla sin conexión. No toca
    Google Drive ni cachea las respuestas de las APIs externas. */
-const CACHE_NAME = 'osrs-life-tracker-v1';
+const CACHE_NAME = 'osrs-life-tracker-v2';
 const APP_SHELL = [
-  './osrs_tracker.html',
+  './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -11,11 +11,17 @@ const APP_SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    for (const asset of APP_SHELL) {
+      try {
+        await cache.add(asset);
+      } catch (error) {
+        console.warn(`No se pudo cachear ${asset}:`, error);
+      }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
@@ -49,7 +55,7 @@ self.addEventListener('fetch', event => {
         })
         .catch(async () => {
           const cached = await caches.match(request, { ignoreSearch: true });
-          return cached || caches.match('./osrs_tracker.html');
+          return cached || caches.match('./index.html');
         })
     );
     return;

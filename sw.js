@@ -1,7 +1,7 @@
 /* Service worker mínimo de OSRS Life Tracker.
    Cachea el shell de la app para poder abrirla sin conexión. No toca
    Google Drive ni cachea las respuestas de las APIs externas. */
-const CACHE_NAME = 'osrs-life-tracker-v4';
+const CACHE_NAME = 'osrs-life-tracker-v5';
 const APP_SHELL = [
   './index.html',
   './manifest.json',

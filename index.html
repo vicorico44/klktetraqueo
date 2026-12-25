@@ -1889,7 +1889,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
   const WEEKDAY_LABELS = { 0: 'D', 1: 'L', 2: 'M', 3: 'X', 4: 'J', 5: 'V', 6: 'S' };
   const WEEKDAY_NAMES = { 0: 'Domingo', 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes', 6: 'Sábado' };
-  const WEEKLY_TEMPLATE_SEEDED_AT = '2000-01-01T00:00:00.000Z';
+  const TEMPLATE_SEEDED_AT = '2000-01-01T00:00:00.000Z';
 
   // Plantilla semanal editable. Los días usan Date#getDay(): 0 = domingo.
   const WEEKLY_TEMPLATE_DEFAULT = [
@@ -2365,7 +2365,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     return WEEKLY_TEMPLATE_DEFAULT.map(item => ({
       ...item,
       days: [...item.days],
-      updatedAt: WEEKLY_TEMPLATE_SEEDED_AT
+      updatedAt: TEMPLATE_SEEDED_AT
     }));
   }
 
@@ -2380,7 +2380,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       const xp = positiveInt(item.xp);
       if (!title || !skill || xp === null || xp > MAX_MISSION_XP) continue;
       const days = Array.isArray(item.days)
-        ? Array.from(new Set(item.days.map(Number).filter(day => Number.isInteger(day) && day >= 0 && day <= 6))).sort((a, b) => a - b)
+        ? Array.from(new Set(item.days.map(Number).filter(day => Number.isInteger(day) && day >= 0 && day <= 6)))
         : [...WEEKDAY_ORDER];
       list.push({
         id: keepImportedId(item.id, 'wk', usedIds),
@@ -2388,7 +2388,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         skill,
         xp,
         days,
-        updatedAt: isoOr(item.updatedAt, isoNow()) || isoNow()
+        updatedAt: isoOr(item.updatedAt, TEMPLATE_SEEDED_AT) || TEMPLATE_SEEDED_AT
       });
     }
     return list;
@@ -2414,14 +2414,18 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
   function createQuestFromTemplate(template, now = isoNow()) {
     return {
-      id: uid('q'),
+      id: `q_tpl_${template.templateId}`,
       templateId: template.templateId,
       title: template.title,
       skill: template.skill,
       horizon: template.horizon,
       due: template.due,
       rewardXp: template.rewardXp,
-      milestones: template.milestones.map(title => ({ id: uid('mi'), title, done: false })),
+      milestones: template.milestones.map((title, index) => ({
+        id: `mi_tpl_${template.templateId}_${index + 1}`,
+        title,
+        done: false
+      })),
       claimed: false,
       claimedAt: null,
       createdAt: now,
@@ -2429,8 +2433,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     };
   }
 
-  function defaultQuests() {
-    const now = isoNow();
+  function defaultQuests(now = isoNow()) {
     return QUEST_TEMPLATE.map(template => createQuestFromTemplate(template, now));
   }
 
@@ -2458,7 +2461,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         continue;
       }
       if (seeded.has(template.templateId)) continue;
-      target.quests.push(createQuestFromTemplate(template));
+      target.quests.push(createQuestFromTemplate(template, TEMPLATE_SEEDED_AT));
       seeded.add(template.templateId);
       changed = true;
     }
@@ -2535,7 +2538,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         ? raw.questSeeds.filter(id => typeof id === 'string' && QUEST_TEMPLATE.some(template => template.templateId === id))
         : [],
       daily: {},
-      quests: Array.isArray(raw.quests) ? [] : defaultQuests(),
+      quests: Array.isArray(raw.quests) ? [] : defaultQuests(TEMPLATE_SEEDED_AT),
       workouts: [],
       books: [],
       bossLog: [],

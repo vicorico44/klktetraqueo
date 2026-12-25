@@ -861,6 +861,22 @@ select {
 .quest-top .skill-icon .icon { width: 21px; height: 21px; }
 .quest-heading { min-width: 0; flex: 1; }
 .quest-heading h3 { margin: 2px 0 0; color: #f2dfb8; font-size: 1.14rem; line-height: 1.2; }
+.quest-title-input {
+  width: 100%;
+  margin-top: 2px;
+  padding: 2px 3px 4px;
+  border: 1px solid transparent;
+  border-bottom-color: #4a3a23;
+  border-radius: 2px;
+  color: #f2dfb8;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.quest-title-input:hover:not(:disabled) { background: rgba(255, 210, 110, .035); }
+.quest-title-input:focus { border-color: #886b3a; background: #110e0a; box-shadow: none; }
 .quest-kicker { color: #ba9e66; font-size: .61rem; font-weight: 700; letter-spacing: .13em; line-height: 1.35; text-transform: uppercase; }
 .quest-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .quest-fields input { padding: 7px 8px; font-size: .81rem; }
@@ -1369,6 +1385,101 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 .drive-conflict-actions .btn { flex: 1 1 130px; min-height: 42px; }
 .drive-conflict-actions .btn[data-action="drive-conflict-merge"] { flex: 1.25 1 165px; }
 
+/* ---------- Ampliación: horizontes, plantilla semanal y habilidades ---------- */
+.filter-count {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(8, 7, 5, .38);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+}
+.filter-chip .icon { width: 12px; height: 12px; opacity: .65; }
+.quest-horizon-bar { margin: 0 0 13px; }
+.quest-horizon-bar .filter-group { flex-wrap: wrap; }
+.quest-horizon-field { max-width: 230px; }
+.quest-horizon-field select { padding: 7px 8px; font-size: .81rem; }
+
+.weekly-template {
+  margin: 0 0 15px;
+  border: 1px solid #4b3b24;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(52, 42, 25, .35), rgba(17, 14, 10, .3));
+}
+.weekly-template summary { padding: 10px 12px; color: #e9d6af; cursor: pointer; font-size: .86rem; font-weight: 700; line-height: 1.4; }
+.weekly-template summary .badge { margin-left: 4px; font-weight: 700; }
+.weekly-template[open] summary { color: #ffe6b1; }
+.weekly-summary-hint { margin-left: 8px; color: #9f9178; font-size: .72rem; font-weight: 400; }
+.weekly-body { padding: 0 12px 12px; border-top: 1px dashed #3e321f; }
+.weekly-body > .hint { margin: 10px 0; }
+.weekly-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.weekly-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #423522;
+  border-left: 3px solid #5d492a;
+  border-radius: 4px;
+  background: rgba(15, 12, 8, .32);
+}
+.weekly-main { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 6px; }
+.weekly-title {
+  width: 100%;
+  padding: 4px 5px;
+  border: 1px solid transparent;
+  border-bottom-color: #3e3220;
+  border-radius: 2px;
+  color: #f1e1bf;
+  background: transparent;
+  box-shadow: none;
+  font-size: .91rem;
+  font-weight: 700;
+}
+.weekly-title:focus { border-color: #886b3a; background: #110e0a; box-shadow: none; }
+.weekly-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.weekly-meta select { width: auto; min-width: 160px; max-width: 100%; padding: 5px 27px 5px 7px; font-size: .78rem; }
+.weekly-days { display: flex; flex-wrap: wrap; gap: 4px; }
+.day-toggle {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid #4b3b24;
+  border-radius: 3px;
+  color: #a69677;
+  background: rgba(9, 8, 6, .35);
+  font-size: .7rem;
+  font-weight: 700;
+}
+.day-toggle:hover { border-color: #a6803f; color: #f3dfb0; }
+.day-toggle[aria-pressed="true"] {
+  border-color: #a37a38;
+  color: #ffe0a0;
+  background: linear-gradient(#55411f, #33270f);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 175, .12);
+}
+.weekly-delete { margin-top: 2px; }
+.weekly-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.skill-manage-list { display: flex; flex-direction: column; gap: 7px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+.skill-manage-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid #423522;
+  border-radius: 4px;
+  background: rgba(13, 11, 8, .32);
+}
+.skill-manage-row .skill-icon { width: 36px; height: 36px; }
+.skill-manage-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.skill-manage-kind { color: #a5916a; font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.skill-manage-copy input { padding: 5px 7px; font-size: .86rem; }
+.xp-chip--muted { border-color: #554a39; color: #c5b89e; background: rgba(70, 62, 48, .22); }
+
 /* ---------- Adaptación a pantallas ---------- */
 @media (max-width: 1100px) {
   .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1418,6 +1529,11 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   .event-row { padding: 10px; gap: 9px; }
   .event-icon { width: 32px; height: 32px; }
   .import-summary { grid-template-columns: 1fr; }
+  .weekly-row { flex-wrap: wrap; }
+  .weekly-summary-hint { display: block; margin-left: 0; }
+  .skill-manage-row { flex-wrap: wrap; }
+  .skill-manage-row .btn { width: 100%; }
+  .quest-horizon-field { max-width: none; }
   .dialog-card { padding: 20px 15px 16px; }
   .dialog-actions .btn { flex: 1 1 auto; }
   .quick-xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1497,6 +1613,10 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     <symbol id="i-cyber" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="m7.5 9 3 2-3 2M12.5 13h3.5M8 21h8"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></symbol>
+    <symbol id="i-taekwondo" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="5" rx="1"/><path d="M12 8v5M12 13l-2.5 7M12 13l2.5 7M8 13h8"/></symbol>
+    <symbol id="i-volley" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 3.8 4 7.8 4.5 12M20.8 10.4c-3.5-.8-7.2-.4-10.8 1.6M15.7 19.8c-1.4-3-3.8-5.3-7.1-6.8"/></symbol>
+    <symbol id="i-guitar" viewBox="0 0 24 24"><path d="M14.5 4.5a2.5 2.5 0 0 1 5 0V6M16.2 6 9.8 13.6"/><path d="M10.4 12.3c-1.6.2-2.8 1-3.5 2.4-.6 1.2-.5 2-1.3 2.7-.9.8-2 1.1-3.1 1.6 1.7 2 4.5 2.4 6.5 1 1.5-1 2.3-2.2 2.7-3.8.5-1.7-.1-3.1-1.3-3.9Z"/><circle cx="8.7" cy="16.7" r="1.1"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15v-4l2-5h12l2 5v4"/><path d="M2.5 15h19v4h-19zM6 19v1.5M18 19v1.5"/><circle cx="7" cy="15" r="1.3"/><circle cx="17" cy="15" r="1.3"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.3 5 7.5 4.5 4 5v13c3.5-.5 6.3 0 8 1.5 1.7-1.5 4.5-2 8-1.5V5c-3.5-.5-6.3 0-8 1.5Z"/><path d="M12 6.5v13"/></symbol>
     <symbol id="i-meditate" viewBox="0 0 24 24"><path d="M12 4c2 2.5 2.7 4.7 2 6.7-2 .2-3.3-.7-4-2.5.2-1.4.9-2.8 2-4.2Z"/><path d="M5 10c2.7 0 4.8.8 6.2 2.4M19 10c-2.7 0-4.8.8-6.2 2.4"/><path d="M4 15c2.4 3.3 5.1 5 8 5s5.6-1.7 8-5c-3.2-.8-5.6 0-8 2-2.4-2-4.8-2.8-8-2Z"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5L12 14 2.5 9Z"/><path d="M6 11v5c3.5 2.4 8.5 2.4 12 0v-5M22 9v6"/></symbol>
@@ -1566,8 +1686,8 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     <div class="hero-stats" aria-label="Resumen de progreso">
       <div class="hero-stat" id="totalLevelStat">
         <span class="hero-stat-label">Nivel total</span>
-        <div class="hero-stat-value"><strong id="totalLevel">8</strong><span class="unit" id="totalLevelMax">/ 792</span></div>
-        <span class="hero-stat-sub">8 habilidades · nivel máximo 99</span>
+        <div class="hero-stat-value"><strong id="totalLevel">12</strong><span class="unit" id="totalLevelMax">/ 1.188</span></div>
+        <span class="hero-stat-sub" id="totalLevelSub">12 habilidades · nivel máximo 99</span>
       </div>
       <div class="hero-stat" id="totalXpStat">
         <span class="hero-stat-label">XP total</span>
@@ -1676,7 +1796,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
      Constantes y conocimiento del juego
      ============================================================ */
   const APP_ID = 'osrs-habitos-tracker';
-  const APP_VERSION = 1;
+  const APP_VERSION = 2;
   const STORAGE_KEY = 'osrsHabitosTracker.v1';
   const MAX_EVENTS = 2500;
   const HISTORY_PAGE = 30;
@@ -1686,6 +1806,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   const OFFER_XP = 10;
   const INTERVIEW_XP = 50;
   const MAX_QUEST_REWARD = 100000000;
+  const MAX_BOSS_XP = 1000000;
   const MAX_MISSION_XP = 1000000;
   const MAX_MANUAL_XP = 1000000000;
   const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
@@ -1706,11 +1827,43 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     { id: 'fitness', name: 'Fuerza', icon: 'dumbbell', category: 'Bienestar' },
     { id: 'lectura', name: 'Lectura', icon: 'book', category: 'Aprendizaje' },
     { id: 'meditacion', name: 'Meditación', icon: 'meditate', category: 'Bienestar' },
-    { id: 'habilidades', name: 'Cursos / Habilidades', icon: 'cap', category: 'Aprendizaje' }
+    { id: 'habilidades', name: 'Cursos / Habilidades', icon: 'cap', category: 'Aprendizaje' },
+    { id: 'taekwondo', name: 'Taekwondo', icon: 'taekwondo', category: 'Deporte' },
+    { id: 'voley_playa', name: 'Vóley Playa', icon: 'volley', category: 'Deporte' },
+    { id: 'guitarra', name: 'Guitarra', icon: 'guitar', category: 'Música' },
+    { id: 'conduccion', name: 'Carné de conducir', icon: 'car', category: 'Personal' }
   ];
-  const SKILL_MAP = Object.fromEntries(SKILLS.map(skill => [skill.id, skill]));
+  const BASE_SKILL_MAP = Object.fromEntries(SKILLS.map(skill => [skill.id, skill]));
+  const SKILL_ICON_CHOICES = ['target', 'chart', 'shield', 'cyber', 'briefcase', 'dumbbell', 'taekwondo', 'volley', 'guitar', 'car', 'book', 'meditate', 'cap', 'flag', 'flame', 'trophy'];
   const MAX_LEVEL = 99;
-  const MAX_TOTAL_LEVEL = SKILLS.length * MAX_LEVEL;
+
+  // Las habilidades viven en state.skills: las 12 base y las personalizadas que
+  // añada el usuario. Una habilidad base puede renombrarse guardando «name».
+  function skillFromEntry(id, entry) {
+    const base = BASE_SKILL_MAP[id];
+    return {
+      id,
+      name: (entry && entry.name) || (base && base.name) || id,
+      icon: (entry && entry.icon) || (base && base.icon) || 'target',
+      category: (entry && entry.category) || (base && base.category) || 'Personalizada'
+    };
+  }
+
+  function getSkill(id) {
+    const base = BASE_SKILL_MAP[id];
+    const entry = state && state.skills ? state.skills[id] : null;
+    if (!base && !entry) return null;
+    return skillFromEntry(id, entry);
+  }
+
+  function skillList() {
+    const ids = state && state.skills ? Object.keys(state.skills) : SKILLS.map(skill => skill.id);
+    return ids.map(id => getSkill(id)).filter(Boolean);
+  }
+
+  function defaultSkillsState() {
+    return Object.fromEntries(SKILLS.map(skill => [skill.id, { xp: 0 }]));
+  }
 
   // Tabla de experiencia de Old School RuneScape:
   // XP(L) = floor(1/4 * sum_{n=1}^{L-1} floor(n + 300 * 2^(n/7))).
@@ -1733,10 +1886,50 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     { title: 'Curso o habilidad (30 min)', skill: 'habilidades', xp: 20 }
   ];
 
+  const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const WEEKDAY_LABELS = { 0: 'D', 1: 'L', 2: 'M', 3: 'X', 4: 'J', 5: 'V', 6: 'S' };
+  const WEEKDAY_NAMES = { 0: 'Domingo', 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes', 6: 'Sábado' };
+  const WEEKLY_TEMPLATE_SEEDED_AT = '2000-01-01T00:00:00.000Z';
+
+  // Plantilla semanal editable. Los días usan Date#getDay(): 0 = domingo.
+  const WEEKLY_TEMPLATE_DEFAULT = [
+    { id: 'wk_meditacion', title: 'Meditación (10 min)', skill: 'meditacion', xp: 5, days: [1, 2, 3, 4, 5, 6, 0] },
+    { id: 'wk_lectura', title: 'Lectura (20 min)', skill: 'lectura', xp: 10, days: [1, 2, 3, 4, 5, 6, 0] },
+    { id: 'wk_guitarra', title: 'Guitarra (15 min)', skill: 'guitarra', xp: 15, days: [1, 2, 3, 4, 5] },
+    { id: 'wk_taekwondo', title: 'Taekwondo (20 min)', skill: 'taekwondo', xp: 20, days: [2, 4] },
+    { id: 'wk_voley_playa', title: 'Vóley Playa', skill: 'voley_playa', xp: 20, days: [6] },
+    { id: 'wk_estudio', title: 'Estudio (30 min)', skill: 'habilidades', xp: 20, days: [1, 2, 3, 4, 5] },
+    { id: 'wk_fitness', title: 'Fitness / entrenamiento', skill: 'fitness', xp: 15, days: [1, 3, 5] }
+  ];
+
+  const QUEST_HORIZONS = {
+    corto: { label: 'Corto plazo', badge: 'active' },
+    medio: { label: 'Medio plazo', badge: 'soon' },
+    largo: { label: 'Largo plazo', badge: 'neutral' }
+  };
+  const QUEST_HORIZON_ORDER = ['corto', 'medio', 'largo'];
+
   const QUEST_TEMPLATE = [
+    {
+      templateId: 'carnet_conducir',
+      title: 'Carné de conducir',
+      skill: 'conduccion',
+      horizon: 'corto',
+      due: '2027-01-25',
+      rewardXp: 1000,
+      milestones: [
+        'Reunir la documentación y matricularse en la autoescuela',
+        'Preparar y aprobar el examen teórico',
+        'Completar las prácticas de conducción',
+        'Aprobar el examen práctico y obtener el carné'
+      ]
+    },
     {
       title: 'Análisis de Datos',
       skill: 'analisis_datos',
+      templateId: 'analisis_datos',
+      legacy: true,
+      horizon: 'corto',
       due: '2027-01-07',
       rewardXp: 1000,
       milestones: [
@@ -1749,6 +1942,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     {
       title: 'Protección de Datos',
       skill: 'proteccion_datos',
+      templateId: 'proteccion_datos',
+      legacy: true,
+      horizon: 'corto',
       due: '2027-03-10',
       rewardXp: 1000,
       milestones: [
@@ -1761,6 +1957,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     {
       title: 'Ciberseguridad',
       skill: 'ciberseguridad',
+      templateId: 'ciberseguridad',
+      legacy: true,
+      horizon: 'medio',
       due: '2027-06-10',
       rewardXp: 1000,
       milestones: [
@@ -1769,8 +1968,115 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         'Revisar y preparar la entrega',
         'Entregar la memoria o informe'
       ]
+    },
+    {
+      templateId: 'busqueda_empleo',
+      title: 'Búsqueda activa de empleo',
+      skill: 'mercado_laboral',
+      horizon: 'medio',
+      due: '2027-06-30',
+      rewardXp: 1000,
+      milestones: [
+        'Actualizar CV y perfiles profesionales',
+        'Definir puestos y sectores objetivo',
+        'Enviar candidaturas cada semana',
+        'Preparar entrevistas y hacer seguimiento'
+      ]
+    },
+    {
+      templateId: 'cinturon_taekwondo',
+      title: 'Cinturón de Taekwondo',
+      skill: 'taekwondo',
+      horizon: 'medio',
+      due: '2027-06-30',
+      rewardXp: 1000,
+      milestones: [
+        'Fijar la fecha del próximo examen de cinturón',
+        'Asistir con regularidad a clase',
+        'Preparar técnica, poomsae y combate',
+        'Presentarse al examen de cinturón'
+      ]
+    },
+    {
+      templateId: 'torneos_voley',
+      title: 'Torneos de Vóley Playa',
+      skill: 'voley_playa',
+      horizon: 'medio',
+      due: '2027-06-30',
+      rewardXp: 1000,
+      milestones: [
+        'Elegir torneos y fechas',
+        'Entrenar técnica y juego en arena',
+        'Inscribir el equipo o la pareja',
+        'Disputar el primer torneo'
+      ]
+    },
+    {
+      templateId: 'repertorio_guitarra',
+      title: 'Repertorio de Guitarra',
+      skill: 'guitarra',
+      horizon: 'medio',
+      due: '2027-06-30',
+      rewardXp: 1000,
+      milestones: [
+        'Definir las piezas del repertorio',
+        'Practicar cada pieza por secciones',
+        'Grabar y revisar una toma',
+        'Tocar el repertorio completo de principio a fin'
+      ]
+    },
+    {
+      templateId: 'consolidacion_profesional',
+      title: 'Consolidación profesional',
+      skill: 'mercado_laboral',
+      horizon: 'largo',
+      due: '2027-12-31',
+      rewardXp: 2000,
+      milestones: [
+        'Definir el rol y el sector al que quiero llegar',
+        'Cubrir las brechas de formación detectadas',
+        'Construir un portfolio o evidencia de proyectos',
+        'Consolidar experiencia y red profesional'
+      ]
+    },
+    {
+      templateId: 'metas_personales',
+      title: 'Metas personales a definir',
+      skill: 'habilidades',
+      horizon: 'largo',
+      due: '2027-12-31',
+      rewardXp: 2000,
+      milestones: [
+        'Definir las metas personales y sus plazos'
+      ]
     }
   ];
+
+  const BOSS_TYPES = {
+    interview: { label: 'Entrevista de trabajo', short: 'Entrevista', skill: 'mercado_laboral', xp: INTERVIEW_XP, icon: 'target', legacy: true },
+    offer: { label: 'Oferta enviada', short: 'Oferta enviada', skill: 'mercado_laboral', xp: OFFER_XP, icon: 'briefcase', legacy: true },
+    exam_teorico: { label: 'Examen teórico de conducir', short: 'Examen teórico', skill: 'conduccion', xp: 100, icon: 'car' },
+    exam_practico: { label: 'Examen práctico de conducir', short: 'Examen práctico', skill: 'conduccion', xp: 200, icon: 'car' },
+    torneo_voley: { label: 'Torneo de vóley playa', short: 'Torneo de vóley', skill: 'voley_playa', xp: 100, icon: 'volley' },
+    examen_cinturon: { label: 'Examen de cinturón', short: 'Examen de cinturón', skill: 'taekwondo', xp: 100, icon: 'taekwondo' },
+    otro: { label: 'Otro evento', short: 'Otro evento', skill: 'habilidades', xp: 25, icon: 'flag' }
+  };
+  const BOSS_STATUS = {
+    pendiente: { label: 'Pendiente', badge: 'neutral' },
+    victoria: { label: 'Victoria', badge: 'done' },
+    derrota: { label: 'Derrota', badge: 'past' }
+  };
+
+  const WORKOUT_KINDS = {
+    gimnasio: { label: 'Gimnasio', skill: 'fitness', icon: 'dumbbell' },
+    taekwondo: { label: 'Taekwondo', skill: 'taekwondo', icon: 'taekwondo' },
+    voley_playa: { label: 'Vóley Playa', skill: 'voley_playa', icon: 'volley' },
+    caminar: { label: 'Caminar', skill: 'fitness', icon: 'dumbbell' },
+    correr: { label: 'Correr', skill: 'fitness', icon: 'dumbbell' },
+    fuerza: { label: 'Fuerza', skill: 'fitness', icon: 'dumbbell' },
+    movilidad: { label: 'Movilidad', skill: 'fitness', icon: 'dumbbell' },
+    otro: { label: 'Otro', skill: 'fitness', icon: 'flag' }
+  };
 
   const STATUS_META = {
     pendiente: { label: 'Pendiente', badge: 'neutral' },
@@ -2019,8 +2325,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function computeStats() {
-    const levels = SKILLS.map(skill => levelFromXp(state.skills[skill.id] ? state.skills[skill.id].xp : 0));
-    const totalXp = SKILLS.reduce((sum, skill) => sum + (Number(state.skills[skill.id] && state.skills[skill.id].xp) || 0), 0);
+    const skills = skillList();
+    const levels = skills.map(skill => levelFromXp(state.skills[skill.id] ? state.skills[skill.id].xp : 0));
+    const totalXp = skills.reduce((sum, skill) => sum + (Number(state.skills[skill.id] && state.skills[skill.id].xp) || 0), 0);
     const activeDays = getActiveDays();
     return {
       levels,
@@ -2046,30 +2353,72 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   let dailyDate = todayStr();
   let historyFilter = 'all';
   let historyLimit = HISTORY_PAGE;
+  let questHorizonFilter = 'all';
+  let weeklyPanelOpen = false;
   let pendingConfirm = null;
   let toastTimer = null;
   let storageNoticeShown = false;
   let bootNotice = '';
   let focusAfterRender = null;
 
-  function defaultDailyTasks() {
-    return DAILY_TEMPLATE.map(template => ({
-      id: uid('m'),
-      title: template.title,
-      skill: template.skill,
-      xp: template.xp,
-      done: false,
-      completedAt: null,
-      awardedXp: 0
+  function defaultWeeklyTemplate() {
+    return WEEKLY_TEMPLATE_DEFAULT.map(item => ({
+      ...item,
+      days: [...item.days],
+      updatedAt: WEEKLY_TEMPLATE_SEEDED_AT
     }));
   }
 
-  function defaultQuests() {
-    const now = isoNow();
-    return QUEST_TEMPLATE.map(template => ({
+  function normalizeWeeklyTemplate(raw, knownSkill) {
+    if (!Array.isArray(raw)) return defaultWeeklyTemplate();
+    const usedIds = new Set();
+    const list = [];
+    for (const item of raw) {
+      if (!isPlainObject(item)) continue;
+      const title = cleanStr(item.title, 120);
+      const skill = knownSkill(item.skill) ? item.skill : '';
+      const xp = positiveInt(item.xp);
+      if (!title || !skill || xp === null || xp > MAX_MISSION_XP) continue;
+      const days = Array.isArray(item.days)
+        ? Array.from(new Set(item.days.map(Number).filter(day => Number.isInteger(day) && day >= 0 && day <= 6))).sort((a, b) => a - b)
+        : [...WEEKDAY_ORDER];
+      list.push({
+        id: keepImportedId(item.id, 'wk', usedIds),
+        title,
+        skill,
+        xp,
+        days,
+        updatedAt: isoOr(item.updatedAt, isoNow()) || isoNow()
+      });
+    }
+    return list;
+  }
+
+  function defaultDailyTasks(dateStr = todayStr(), weekly = null) {
+    const date = parseDateLocal(dateStr);
+    const weekday = date ? date.getDay() : new Date().getDay();
+    const template = weekly || (state && state.weeklyTemplate) || WEEKLY_TEMPLATE_DEFAULT;
+    return template
+      .filter(item => Array.isArray(item.days) && item.days.includes(weekday))
+      .map(item => ({
+        id: uid('m'),
+        templateId: item.id,
+        title: item.title,
+        skill: item.skill,
+        xp: item.xp,
+        done: false,
+        completedAt: null,
+        awardedXp: 0
+      }));
+  }
+
+  function createQuestFromTemplate(template, now = isoNow()) {
+    return {
       id: uid('q'),
+      templateId: template.templateId,
       title: template.title,
       skill: template.skill,
+      horizon: template.horizon,
       due: template.due,
       rewardXp: template.rewardXp,
       milestones: template.milestones.map(title => ({ id: uid('mi'), title, done: false })),
@@ -2077,18 +2426,60 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       claimedAt: null,
       createdAt: now,
       updatedAt: now
-    }));
+    };
+  }
+
+  function defaultQuests() {
+    const now = isoNow();
+    return QUEST_TEMPLATE.map(template => createQuestFromTemplate(template, now));
+  }
+
+  function inferQuestHorizon(due) {
+    const days = daysBetween(todayStr(), due);
+    if (days <= 120) return 'corto';
+    if (days <= 240) return 'medio';
+    return 'largo';
+  }
+
+  // Añade las plantillas que aún no se hayan sembrado nunca. Las que el usuario
+  // borre no vuelven: su id queda en questSeeds. También asigna horizonte e id
+  // de plantilla a los datos de versiones anteriores.
+  function applyQuestTemplateSeeds(target) {
+    if (!Array.isArray(target.quests)) target.quests = [];
+    let changed = false;
+    const seeded = new Set(Array.isArray(target.questSeeds) ? target.questSeeds : []);
+    for (const template of QUEST_TEMPLATE) {
+      const existing = target.quests.find(quest => quest.templateId === template.templateId) ||
+        target.quests.find(quest => quest.title === template.title && quest.skill === template.skill && quest.due === template.due) ||
+        (template.legacy ? target.quests.find(quest => quest.skill === template.skill && quest.due === template.due) : null);
+      if (existing) {
+        if (!existing.templateId) { existing.templateId = template.templateId; changed = true; }
+        if (!seeded.has(template.templateId)) { seeded.add(template.templateId); changed = true; }
+        continue;
+      }
+      if (seeded.has(template.templateId)) continue;
+      target.quests.push(createQuestFromTemplate(template));
+      seeded.add(template.templateId);
+      changed = true;
+    }
+    const seedArray = Array.from(seeded);
+    if (seedArray.length !== (Array.isArray(target.questSeeds) ? target.questSeeds.length : -1)) changed = true;
+    target.questSeeds = seedArray;
+    return changed;
   }
 
   function createEmptyState() {
     const now = isoNow();
     const today = todayStr();
+    const weeklyTemplate = defaultWeeklyTemplate();
     return {
       version: APP_VERSION,
       createdAt: now,
       updatedAt: now,
-      skills: Object.fromEntries(SKILLS.map(skill => [skill.id, { xp: 0 }])),
-      daily: { [today]: { tasks: defaultDailyTasks() } },
+      skills: defaultSkillsState(),
+      weeklyTemplate,
+      questSeeds: QUEST_TEMPLATE.map(template => template.templateId),
+      daily: { [today]: { tasks: defaultDailyTasks(today, weeklyTemplate) } },
       quests: defaultQuests(),
       workouts: [],
       books: [],
@@ -2099,7 +2490,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function ensureDay(dateStr) {
-    if (!state.daily[dateStr]) state.daily[dateStr] = { tasks: defaultDailyTasks() };
+    if (!state.daily[dateStr]) state.daily[dateStr] = { tasks: defaultDailyTasks(dateStr) };
     return state.daily[dateStr];
   }
 
@@ -2138,7 +2529,11 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       version: APP_VERSION,
       createdAt: isoOr(raw.createdAt, now) || now,
       updatedAt: isoOr(raw.updatedAt, now) || now,
-      skills: Object.fromEntries(SKILLS.map(skill => [skill.id, { xp: 0 }])),
+      skills: defaultSkillsState(),
+      weeklyTemplate: defaultWeeklyTemplate(),
+      questSeeds: Array.isArray(raw.questSeeds)
+        ? raw.questSeeds.filter(id => typeof id === 'string' && QUEST_TEMPLATE.some(template => template.templateId === id))
+        : [],
       daily: {},
       quests: Array.isArray(raw.quests) ? [] : defaultQuests(),
       workouts: [],
@@ -2156,13 +2551,33 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     const eventIds = new Set();
 
     if (isPlainObject(raw.skills)) {
-      for (const skill of SKILLS) {
-        const entry = raw.skills[skill.id];
-        const value = isPlainObject(entry) ? entry.xp : entry;
-        const xp = toNonNegInt(value);
-        if (xp !== null) next.skills[skill.id].xp = xp;
+      for (const [id, entry] of Object.entries(raw.skills)) {
+        const base = BASE_SKILL_MAP[id];
+        const xp = toNonNegInt(isPlainObject(entry) ? entry.xp : entry);
+        if (base) {
+          if (xp !== null) next.skills[id].xp = xp;
+          if (isPlainObject(entry)) {
+            const name = cleanStr(entry.name, 40);
+            if (name && name !== base.name) next.skills[id].name = name;
+            const icon = cleanStr(entry.icon, 30);
+            if (icon && icon !== base.icon && SKILL_ICON_CHOICES.includes(icon)) next.skills[id].icon = icon;
+            const category = cleanStr(entry.category, 40);
+            if (category && category !== base.category) next.skills[id].category = category;
+          }
+        } else if (/^[A-Za-z0-9_-]{1,64}$/.test(id) && isPlainObject(entry)) {
+          const name = cleanStr(entry.name, 40);
+          if (!name) continue;
+          next.skills[id] = {
+            xp: xp === null ? 0 : xp,
+            name,
+            icon: SKILL_ICON_CHOICES.includes(entry.icon) ? entry.icon : 'target',
+            category: cleanStr(entry.category, 40) || 'Personalizada'
+          };
+        }
       }
     }
+
+    next.weeklyTemplate = normalizeWeeklyTemplate(raw.weeklyTemplate, id => Boolean(next.skills[id]));
 
     if (isPlainObject(raw.daily)) {
       for (const [date, day] of Object.entries(raw.daily)) {
@@ -2173,8 +2588,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
           const awarded = done ? toNonNegInt(task.awardedXp) : null;
           return {
             id: keepImportedId(task.id, 'm', taskIds),
+            templateId: typeof task.templateId === 'string' && /^[A-Za-z0-9_-]{1,120}$/.test(task.templateId) ? task.templateId : '',
             title: cleanStr(task.title, 160),
-            skill: SKILL_MAP[task.skill] ? task.skill : '',
+            skill: next.skills[task.skill] ? task.skill : '',
             xp,
             done,
             completedAt: done ? (isoOr(task.completedAt, now) || now) : null,
@@ -2187,7 +2603,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
     if (Array.isArray(raw.quests)) {
       for (const quest of raw.quests) {
-        if (!isPlainObject(quest) || !SKILL_MAP[quest.skill] || !isValidDateStr(quest.due)) continue;
+        if (!isPlainObject(quest) || !next.skills[quest.skill] || !isValidDateStr(quest.due)) continue;
         const claimed = Boolean(quest.claimed);
         const milestones = Array.isArray(quest.milestones)
           ? quest.milestones.filter(isPlainObject).map(milestone => ({
@@ -2198,8 +2614,10 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
           : [];
         next.quests.push({
           id: keepImportedId(quest.id, 'q', questIds),
-          title: cleanStr(quest.title, 120) || SKILL_MAP[quest.skill].name,
+          templateId: typeof quest.templateId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(quest.templateId) ? quest.templateId : '',
+          title: cleanStr(quest.title, 120) || skillFromEntry(quest.skill, next.skills[quest.skill]).name,
           skill: quest.skill,
+          horizon: QUEST_HORIZONS[quest.horizon] ? quest.horizon : inferQuestHorizon(quest.due),
           due: quest.due,
           rewardXp: positiveInt(quest.rewardXp) || 1000,
           milestones,
@@ -2217,14 +2635,21 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         const type = cleanStr(workout.type, 80);
         const minutes = positiveInt(workout.minutes);
         if (!type || !minutes) continue;
+        const kind = WORKOUT_KINDS[workout.kind] ? workout.kind : '';
+        let skill = next.skills[workout.skill] ? workout.skill : '';
+        if (!skill) skill = kind ? WORKOUT_KINDS[kind].skill : 'fitness';
+        if (!next.skills[skill]) skill = 'fitness';
         next.workouts.push({
           id: keepImportedId(workout.id, 'w', workoutIds),
           type,
+          kind,
+          skill,
           minutes,
           notes: cleanStr(workout.notes, 400),
           date: isValidDateStr(workout.date) ? workout.date : todayStr(),
           xp: minutes * WORKOUT_XP_PER_MIN,
-          createdAt: isoOr(workout.createdAt, now) || now
+          createdAt: isoOr(workout.createdAt, now) || now,
+          updatedAt: isoOr(workout.updatedAt, workout.createdAt) || now
         });
       }
     }
@@ -2261,16 +2686,30 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
     if (Array.isArray(raw.bossLog)) {
       for (const item of raw.bossLog) {
-        if (!isPlainObject(item) || !['offer', 'interview'].includes(item.type)) continue;
+        if (!isPlainObject(item) || !BOSS_TYPES[item.type]) continue;
+        const meta = BOSS_TYPES[item.type];
+        const hasStatus = Object.prototype.hasOwnProperty.call(item, 'status');
+        const status = BOSS_STATUS[item.status] ? item.status : (meta.legacy && !hasStatus ? 'victoria' : 'pendiente');
+        const xpValue = toNonNegInt(item.xp);
+        const xp = xpValue === null ? meta.xp : xpValue;
+        let awarded = toNonNegInt(item.awardedXp);
+        if (awarded === null) awarded = (status === 'victoria' || (meta.legacy && !hasStatus)) ? xp : 0;
+        const name = cleanStr(item.name, 120) || cleanStr(item.company, 100) || meta.label;
+        const skill = next.skills[item.skill] ? item.skill : meta.skill;
         next.bossLog.push({
           id: keepImportedId(item.id, 'j', bossIds),
+          name,
           type: item.type,
-          company: cleanStr(item.company, 100) || 'Sin empresa',
+          status,
+          xp,
+          awardedXp: awarded,
+          skill: next.skills[skill] ? skill : 'mercado_laboral',
+          company: cleanStr(item.company, 100) || name,
           role: cleanStr(item.role, 120),
           date: isValidDateStr(item.date) ? item.date : todayStr(),
           notes: cleanStr(item.notes, 500),
-          xp: item.type === 'interview' ? INTERVIEW_XP : OFFER_XP,
-          createdAt: isoOr(item.createdAt, now) || now
+          createdAt: isoOr(item.createdAt, now) || now,
+          updatedAt: isoOr(item.updatedAt, item.createdAt) || now
         });
       }
     }
@@ -2282,7 +2721,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         if (!at) continue;
         if (event.kind === 'achievement' && ACHIEVEMENT_MAP[event.achievementId]) {
           next.events.push({ id: keepImportedId(event.id, 'ev', eventIds), at, kind: 'achievement', achievementId: event.achievementId });
-        } else if (event.kind === 'xp' && SKILL_MAP[event.skill] && Number.isSafeInteger(event.amount) && event.amount !== 0) {
+        } else if (event.kind === 'xp' && next.skills[event.skill] && Number.isSafeInteger(event.amount) && event.amount !== 0) {
           next.events.push({
             id: keepImportedId(event.id, 'ev', eventIds),
             at,
@@ -2305,6 +2744,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       }
     }
 
+    applyQuestTemplateSeeds(next);
     return next;
   }
 
@@ -3169,8 +3609,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
   function driveStateSummary(value) {
     const skills = value && isPlainObject(value.skills) ? value.skills : {};
-    const totalXp = SKILLS.reduce((sum, skill) => {
-      const entry = skills[skill.id];
+    const totalXp = Object.values(skills).reduce((sum, entry) => {
       const xp = isPlainObject(entry) ? entry.xp : entry;
       return sum + (Number(xp) || 0);
     }, 0);
@@ -3315,12 +3754,27 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   function mergeStatesByDate(localState, remoteState) {
     const localStamp = localState.updatedAt || '';
     const remoteStamp = remoteState.updatedAt || '';
-    const skills = Object.fromEntries(SKILLS.map(skill => [skill.id, {
-      xp: Math.max(
-        Number(localState.skills && localState.skills[skill.id] && localState.skills[skill.id].xp) || 0,
-        Number(remoteState.skills && remoteState.skills[skill.id] && remoteState.skills[skill.id].xp) || 0
-      )
-    }]));
+    const remoteNewer = driveMergeTime(remoteStamp) > driveMergeTime(localStamp);
+    const skillIds = Array.from(new Set([
+      ...Object.keys(localState.skills || {}),
+      ...Object.keys(remoteState.skills || {})
+    ]));
+    const skills = {};
+    for (const id of skillIds) {
+      const localSkill = localState.skills && localState.skills[id];
+      const remoteSkill = remoteState.skills && remoteState.skills[id];
+      const merged = {
+        xp: Math.max(
+          Number(localSkill && localSkill.xp) || 0,
+          Number(remoteSkill && remoteSkill.xp) || 0
+        )
+      };
+      const metaSource = (remoteNewer ? remoteSkill : localSkill) || localSkill || remoteSkill || {};
+      for (const key of ['name', 'icon', 'category']) {
+        if (metaSource[key]) merged[key] = metaSource[key];
+      }
+      skills[id] = merged;
+    }
 
     const daily = {};
     const dates = Array.from(new Set([
@@ -3346,10 +3800,12 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       });
       const deduped = new Map();
       for (const task of mergedTasks) {
-        const isTemplate = DAILY_TEMPLATE.some(template =>
+        const isOldTemplate = DAILY_TEMPLATE.some(template =>
           template.title === task.title && template.skill === task.skill && template.xp === task.xp
         );
-        const key = isTemplate ? `template|${task.title}|${task.skill}|${task.xp}` : `id|${task.id}`;
+        const key = task.templateId
+          ? `template|${task.templateId}`
+          : (isOldTemplate ? `template|legacy|${task.title}|${task.skill}|${task.xp}` : `id|${task.id}`);
         if (deduped.has(key)) {
           deduped.set(key, mergeTemplateTaskVersions(deduped.get(key), task));
         } else {
@@ -3361,7 +3817,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
     const questBuckets = new Map();
     const questBucketKey = quest => {
-      const looksDefault = quest.title === SKILL_MAP[quest.skill].name &&
+      if (quest.templateId) return `template|${quest.templateId}`;
+      const defaultName = skillFromEntry(quest.skill, localState.skills[quest.skill]).name;
+      const looksDefault = quest.title === defaultName &&
         QUEST_TEMPLATE.some(template => template.skill === quest.skill && template.due === quest.due);
       return looksDefault ? `default|${quest.skill}|${quest.due}` : `id|${quest.id}`;
     };
@@ -3380,12 +3838,17 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     const quests = Array.from(questBuckets.entries()).map(([key, bucket]) => {
       if (!bucket.local) return clonePlainValue(bucket.remote);
       if (!bucket.remote) return clonePlainValue(bucket.local);
-      return mergeDateQuest(bucket.local, bucket.remote, localStamp, remoteStamp, key.startsWith('default|'));
+      return mergeDateQuest(bucket.local, bucket.remote, localStamp, remoteStamp, key.startsWith('template|') || key.startsWith('default|'));
     });
 
-    const workouts = mergeDateRecords(localState.workouts, remoteState.workouts, 'createdAt', localStamp, remoteStamp);
+    const workouts = mergeDateRecords(localState.workouts, remoteState.workouts, 'updatedAt', localStamp, remoteStamp);
     const books = mergeDateRecords(localState.books, remoteState.books, 'updatedAt', localStamp, remoteStamp);
-    const bossLog = mergeDateRecords(localState.bossLog, remoteState.bossLog, 'createdAt', localStamp, remoteStamp);
+    const bossLog = mergeDateRecords(localState.bossLog, remoteState.bossLog, 'updatedAt', localStamp, remoteStamp);
+    const weeklyTemplate = mergeDateRecords(localState.weeklyTemplate || [], remoteState.weeklyTemplate || [], 'updatedAt', localStamp, remoteStamp);
+    const questSeeds = Array.from(new Set([
+      ...(localState.questSeeds || []),
+      ...(remoteState.questSeeds || [])
+    ]));
 
     const eventBuckets = new Map();
     for (const event of localState.events || []) eventBuckets.set(event.id, event);
@@ -3412,6 +3875,8 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       createdAt: created,
       updatedAt: isoNow(),
       skills,
+      weeklyTemplate,
+      questSeeds,
       daily,
       quests,
       workouts,
@@ -3429,6 +3894,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       dailyDate = todayStr();
       historyFilter = 'all';
       historyLimit = HISTORY_PAGE;
+      questHorizonFilter = 'all';
       focusAfterRender = null;
       const before = stateFingerprint(state);
       ensureDay(todayStr());
@@ -3523,7 +3989,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
      XP, eventos y logros
      ============================================================ */
   function awardXp(skillId, amount, meta = {}) {
-    if (!SKILL_MAP[skillId]) return 0;
+    if (!state.skills[skillId]) return 0;
     const deltaRequested = Math.trunc(Number(amount) || 0);
     if (deltaRequested === 0) return 0;
     const current = Number(state.skills[skillId] && state.skills[skillId].xp) || 0;
@@ -3599,6 +4065,107 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     renderDailyPanel();
   }
 
+  function addWeeklyHabit() {
+    const item = {
+      id: uid('wk'),
+      title: 'Nuevo hábito',
+      skill: 'habilidades',
+      xp: 10,
+      days: [...WEEKDAY_ORDER],
+      updatedAt: isoNow()
+    };
+    state.weeklyTemplate.push(item);
+    weeklyPanelOpen = true;
+    saveState();
+    renderDailyPanel();
+    requestAnimationFrame(() => {
+      const input = $(`[data-weekly-field="title"][data-weekly-id="${item.id}"]`);
+      if (input) {
+        input.focus({ preventScroll: true });
+        input.select();
+        input.scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+      }
+    });
+  }
+
+  function updateWeeklyField(itemId, field, rawValue) {
+    const item = state.weeklyTemplate.find(entry => entry.id === itemId);
+    if (!item) { renderDailyPanel(); return; }
+    if (field === 'title') {
+      const value = cleanStr(rawValue, 120);
+      if (!value) {
+        showToast('El hábito necesita un nombre.', 'error');
+        renderDailyPanel();
+        return;
+      }
+      item.title = value;
+    } else if (field === 'skill') {
+      if (!getSkill(rawValue)) { renderDailyPanel(); return; }
+      item.skill = rawValue;
+    } else if (field === 'xp') {
+      const value = parseIntStrict(rawValue);
+      if (value === null || value < 1 || value > MAX_MISSION_XP) {
+        showToast('La XP del hábito debe ser un entero mayor que 0.', 'error');
+        renderDailyPanel();
+        return;
+      }
+      item.xp = value;
+    } else {
+      return;
+    }
+    item.updatedAt = isoNow();
+    saveState();
+  }
+
+  function toggleWeeklyDay(itemId, day) {
+    const item = state.weeklyTemplate.find(entry => entry.id === itemId);
+    if (!item || !Number.isInteger(day) || day < 0 || day > 6) return;
+    const days = new Set(item.days);
+    if (days.has(day)) days.delete(day); else days.add(day);
+    item.days = Array.from(days).sort((a, b) => a - b);
+    item.updatedAt = isoNow();
+    saveState();
+    renderDailyPanel();
+    requestAnimationFrame(() => {
+      const button = $(`[data-action="weekly-toggle-day"][data-weekly-id="${item.id}"][data-day="${day}"]`);
+      if (button) button.focus({ preventScroll: true });
+    });
+  }
+
+  function deleteWeeklyHabit(itemId) {
+    const item = state.weeklyTemplate.find(entry => entry.id === itemId);
+    if (!item) return;
+    state.weeklyTemplate = state.weeklyTemplate.filter(entry => entry.id !== itemId);
+    saveState();
+    renderDailyPanel();
+    showToast('Hábito quitado de la plantilla semanal.');
+  }
+
+  function applyWeeklyTemplateToDay() {
+    const day = ensureDay(dailyDate);
+    const date = parseDateLocal(dailyDate);
+    const weekday = date ? date.getDay() : new Date().getDay();
+    const existing = new Set(day.tasks.map(task => task.templateId).filter(Boolean));
+    const additions = state.weeklyTemplate
+      .filter(item => item.days.includes(weekday) && !existing.has(item.id))
+      .map(item => ({
+        id: uid('m'),
+        templateId: item.id,
+        title: item.title,
+        skill: item.skill,
+        xp: item.xp,
+        done: false,
+        completedAt: null,
+        awardedXp: 0
+      }));
+    if (!additions.length) {
+      showToast('No hay hábitos nuevos de la plantilla para este día.', 'info');
+      return;
+    }
+    day.tasks.push(...additions);
+    commit(`Plantilla semanal aplicada: ${formatNum(additions.length)} ${additions.length === 1 ? 'misión añadida' : 'misiones añadidas'}.`);
+  }
+
   function addMission() {
     const day = ensureDay(dailyDate);
     const task = { id: uid('m'), title: '', skill: '', xp: 10, done: false, completedAt: null, awardedXp: 0 };
@@ -3630,7 +4197,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         requestAnimationFrame(() => $(`[data-mission-id="${taskId}"][data-mission-field="title"]`)?.focus());
         return;
       }
-      if (!SKILL_MAP[task.skill]) {
+      if (!getSkill(task.skill)) {
         renderDailyPanel();
         showToast('Elige la habilidad que recibirá la XP de esta misión.', 'error');
         requestAnimationFrame(() => $(`[data-mission-id="${taskId}"][data-mission-field="skill"]`)?.focus());
@@ -3649,7 +4216,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         note: formatDateLong(dailyDate)
       });
       focusAfterRender = `[data-mission-check][data-mission-id="${taskId}"]`;
-      commit(`Misión completada: +${formatNum(task.awardedXp)} XP para ${SKILL_MAP[task.skill].name}.`);
+      commit(`Misión completada: +${formatNum(task.awardedXp)} XP para ${getSkill(task.skill).name}.`);
     } else {
       const amount = Number(task.awardedXp) || 0;
       if (amount > 0) {
@@ -3676,7 +4243,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     if (field === 'title') {
       task.title = cleanStr(rawValue, 120);
     } else if (field === 'skill') {
-      if (rawValue === '' || SKILL_MAP[rawValue]) task.skill = rawValue;
+      if (rawValue === '' || getSkill(rawValue)) task.skill = rawValue;
       else {
         renderDailyPanel();
         return;
@@ -3720,7 +4287,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       const name = task.title ? `«${esc(task.title)}»` : 'esta misión';
       openConfirm({
         title: 'Eliminar misión completada',
-        messageHtml: `<p>¿Eliminar ${name}?</p><p class="hint">También se retirarán <strong>${formatNum(task.awardedXp)} XP</strong> de ${esc(SKILL_MAP[task.skill] ? SKILL_MAP[task.skill].name : 'la habilidad')}.</p>`,
+        messageHtml: `<p>¿Eliminar ${name}?</p><p class="hint">También se retirarán <strong>${formatNum(task.awardedXp)} XP</strong> de ${esc(getSkill(task.skill) ? getSkill(task.skill).name : 'la habilidad')}.</p>`,
         confirmLabel: 'Eliminar misión',
         onConfirm: perform
       });
@@ -3773,6 +4340,14 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         return;
       }
       quest.due = rawValue;
+    } else if (field === 'title') {
+      const title = cleanStr(rawValue, 120);
+      if (!title) {
+        showToast('La entrega necesita un título.', 'error');
+        renderQuestsPanel();
+        return;
+      }
+      quest.title = title;
     } else if (field === 'rewardXp') {
       const value = parseIntStrict(rawValue);
       if (value === null || value < 1 || value > MAX_QUEST_REWARD) {
@@ -3781,12 +4356,19 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         return;
       }
       quest.rewardXp = value;
+    } else if (field === 'horizon') {
+      if (!QUEST_HORIZONS[rawValue]) {
+        renderQuestsPanel();
+        return;
+      }
+      quest.horizon = rawValue;
     } else {
       return;
     }
     quest.updatedAt = isoNow();
     saveState();
-    syncQuestCard(quest);
+    if (field === 'horizon') renderQuestsPanel();
+    else syncQuestCard(quest);
   }
 
   function updateMilestoneTitle(questId, milestoneId, rawValue) {
@@ -3880,7 +4462,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       note: `Fecha de entrega: ${formatDateLong(quest.due)}`
     });
     focusAfterRender = `[data-action="reopen-quest"][data-quest-id="${questId}"]`;
-    commit(`Entrega completada: +${formatNum(quest.rewardXp)} XP para ${SKILL_MAP[quest.skill].name}.`);
+    commit(`Entrega completada: +${formatNum(quest.rewardXp)} XP para ${getSkill(quest.skill).name}.`);
   }
 
   function reopenQuest(questId) {
@@ -3888,7 +4470,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     if (!quest || !quest.claimed) return;
     openConfirm({
       title: 'Reabrir entrega',
-      messageHtml: `<p>¿Quieres marcar «${esc(quest.title)}» como pendiente otra vez?</p><p class="hint">Se retirarán <strong>${formatNum(quest.rewardXp)} XP</strong> de ${esc(SKILL_MAP[quest.skill].name)}. Los hitos completados se conservarán.</p>`,
+      messageHtml: `<p>¿Quieres marcar «${esc(quest.title)}» como pendiente otra vez?</p><p class="hint">Se retirarán <strong>${formatNum(quest.rewardXp)} XP</strong> de ${esc(getSkill(quest.skill).name)}. Los hitos completados se conservarán.</p>`,
       confirmLabel: 'Reabrir entrega',
       onConfirm: () => {
         const current = getQuest(questId);
@@ -3911,7 +4493,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     const quest = getQuest(questId);
     if (!quest) return;
     const detail = quest.claimed
-      ? `<p class="hint">También se retirarán <strong>${formatNum(quest.rewardXp)} XP</strong> de ${esc(SKILL_MAP[quest.skill].name)}.</p>`
+      ? `<p class="hint">También se retirarán <strong>${formatNum(quest.rewardXp)} XP</strong> de ${esc(getSkill(quest.skill).name)}.</p>`
       : '<p class="hint">Esta acción no se puede deshacer.</p>';
     openConfirm({
       title: 'Eliminar entrega',
@@ -3940,50 +4522,179 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     return state.workouts.find(item => item.id === id) || null;
   }
 
+  function readWorkoutForm(form) {
+    const field = name => form.elements.namedItem(name);
+    const kind = String(field('kind')?.value || '');
+    const kindMeta = WORKOUT_KINDS[kind];
+    const detail = cleanStr(field('type')?.value, 80);
+    const minutes = parseIntStrict(field('minutes')?.value);
+    const date = String(field('date')?.value || '');
+    const notes = cleanStr(field('notes')?.value, 400);
+    if (!kindMeta) return { error: 'Elige la disciplina del entrenamiento.', field: 'kind' };
+    if (minutes === null || minutes < 1 || minutes > 1440) return { error: 'La duración debe ser un número entero de minutos entre 1 y 1.440.', field: 'minutes' };
+    if (!isValidDateStr(date)) return { error: 'Elige una fecha válida.', field: 'date' };
+    if (date > todayStr()) return { error: 'No puedes registrar un entrenamiento en el futuro.', field: 'date' };
+    return { kind, kindMeta, detail, minutes, date, notes, type: detail || kindMeta.label };
+  }
+
   function submitWorkoutForm(form) {
-    const type = cleanStr(form.elements.namedItem('type')?.value, 80);
-    const minutes = parseIntStrict(form.elements.namedItem('minutes')?.value);
-    const date = String(form.elements.namedItem('date')?.value || '');
-    const notes = cleanStr(form.elements.namedItem('notes')?.value, 400);
-    if (!type) { setFormError(form, 'Indica qué tipo de entrenamiento has hecho.'); form.elements.namedItem('type')?.focus(); return; }
-    if (minutes === null || minutes < 1 || minutes > 1440) { setFormError(form, 'La duración debe ser un número entero de minutos entre 1 y 1.440.'); form.elements.namedItem('minutes')?.focus(); return; }
-    if (!isValidDateStr(date)) { setFormError(form, 'Elige una fecha válida.'); form.elements.namedItem('date')?.focus(); return; }
-    if (date > todayStr()) { setFormError(form, 'No puedes registrar un entrenamiento en el futuro.'); form.elements.namedItem('date')?.focus(); return; }
+    const values = readWorkoutForm(form);
+    if (values.error) {
+      setFormError(form, values.error);
+      form.elements.namedItem(values.field)?.focus();
+      return;
+    }
     setFormError(form, '');
-    const xp = minutes * WORKOUT_XP_PER_MIN;
+    const skillId = state.skills[values.kindMeta.skill] ? values.kindMeta.skill : 'fitness';
+    const xp = values.minutes * WORKOUT_XP_PER_MIN;
+    const now = isoNow();
     state.workouts.push({
       id: uid('w'),
-      type,
-      minutes,
-      notes,
-      date,
+      type: values.type,
+      kind: values.kind,
+      skill: skillId,
+      minutes: values.minutes,
+      notes: values.notes,
+      date: values.date,
       xp,
-      createdAt: isoNow()
+      createdAt: now,
+      updatedAt: now
     });
-    awardXp('fitness', xp, {
-      reason: `Entrenamiento · ${type}`,
-      note: `${formatNum(minutes)} min${notes ? ` · ${notes}` : ''}`
+    awardXp(skillId, xp, {
+      reason: `Entrenamiento · ${values.type}`,
+      note: `${formatNum(values.minutes)} min${values.notes ? ` · ${values.notes}` : ''}`
     });
-    focusAfterRender = '#workoutType';
-    commit(`Entrenamiento registrado: +${formatNum(xp)} XP para Fuerza.`);
+    focusAfterRender = '#workoutKind';
+    commit(`Entrenamiento registrado: +${formatNum(xp)} XP para ${getSkill(skillId).name}.`);
+  }
+
+  function defaultWorkoutKind(workout) {
+    if (WORKOUT_KINDS[workout.kind]) return workout.kind;
+    if (workout.skill === 'taekwondo') return 'taekwondo';
+    if (workout.skill === 'voley_playa') return 'voley_playa';
+    return 'gimnasio';
+  }
+
+  function openWorkoutDialog(workoutId) {
+    const workout = workoutById(workoutId);
+    if (!workout) return;
+    const kind = defaultWorkoutKind(workout);
+    const kindMeta = WORKOUT_KINDS[kind];
+    const detail = workout.type && workout.type !== kindMeta.label ? workout.type : '';
+    const kindOptions = Object.entries(WORKOUT_KINDS).map(([value, meta]) =>
+      `<option value="${value}"${value === kind ? ' selected' : ''}>${esc(meta.label)} · ${esc(getSkill(meta.skill) ? getSkill(meta.skill).name : 'Fuerza')}</option>`
+    ).join('');
+    const body = `
+      <div class="dialog-head">
+        <span class="skill-icon">${icon(kindMeta.icon)}</span>
+        <div>
+          <span class="eyebrow">Workouts</span>
+          <h2 id="dialogTitle">Editar entrenamiento</h2>
+          <p>Corrige la disciplina, el detalle, la duración, la fecha o las notas. La XP se recalcula y se ajusta en la habilidad correspondiente.</p>
+        </div>
+      </div>
+      <form id="workoutEditForm" data-workout-id="${escAttr(workout.id)}" novalidate>
+        <div class="form-grid">
+          <div class="field fg-4">
+            <label for="editWorkoutKind">Disciplina / etiqueta</label>
+            <select id="editWorkoutKind" name="kind" required>${kindOptions}</select>
+          </div>
+          <div class="field fg-4">
+            <label for="editWorkoutType">Detalle <span class="optional">(opcional)</span></label>
+            <input id="editWorkoutType" name="type" type="text" maxlength="80" value="${escAttr(detail)}" placeholder="Técnica, partido, ruta…" autocomplete="off">
+          </div>
+          <div class="field fg-4">
+            <label for="editWorkoutMinutes">Duración (min)</label>
+            <input id="editWorkoutMinutes" name="minutes" type="number" min="1" max="1440" step="1" inputmode="numeric" value="${workout.minutes}" required data-autofocus>
+          </div>
+          <div class="field fg-4">
+            <label for="editWorkoutDate">Fecha</label>
+            <input id="editWorkoutDate" name="date" type="date" value="${workout.date}" max="${todayStr()}" required>
+          </div>
+          <div class="field fg-full">
+            <label for="editWorkoutNotes">Notas <span class="optional">(opcional)</span></label>
+            <input id="editWorkoutNotes" name="notes" type="text" maxlength="400" value="${escAttr(workout.notes)}" placeholder="Rutina, marcas, sensaciones…" autocomplete="off">
+          </div>
+        </div>
+        <p class="xp-preview" id="editWorkoutPreview" aria-live="polite"></p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn--ghost" data-action="close-dialog">Cancelar</button>
+          <button type="submit" class="btn btn--primary">${icon('check')} Guardar cambios</button>
+        </div>
+      </form>`;
+    openDialog(body);
+    updateWorkoutEditPreview();
+  }
+
+  function handleWorkoutEditSubmit(form) {
+    const workout = workoutById(form.dataset.workoutId || '');
+    if (!workout) {
+      setFormError(form, 'Este entrenamiento ya no existe. Cierra la ventana e inténtalo de nuevo.');
+      return;
+    }
+    const values = readWorkoutForm(form);
+    if (values.error) {
+      setFormError(form, values.error);
+      form.elements.namedItem(values.field)?.focus();
+      return;
+    }
+    setFormError(form, '');
+    const oldSkillId = state.skills[workout.skill] ? workout.skill : 'fitness';
+    const newSkillId = state.skills[values.kindMeta.skill] ? values.kindMeta.skill : 'fitness';
+    const oldXp = Math.max(0, Number(workout.xp) || 0);
+    const newXp = values.minutes * WORKOUT_XP_PER_MIN;
+    const note = `${formatNum(values.minutes)} min${values.notes ? ` · ${values.notes}` : ''}`;
+    let message = 'Entrenamiento actualizado.';
+    if (oldSkillId === newSkillId) {
+      const delta = newXp - oldXp;
+      if (delta !== 0) {
+        awardXp(newSkillId, delta, { reason: `Entrenamiento editado · ${values.type}`, note });
+        message = delta > 0
+          ? `Entrenamiento actualizado: +${formatNum(delta)} XP para ${getSkill(newSkillId).name}.`
+          : `Entrenamiento actualizado: se retiraron ${formatNum(Math.abs(delta))} XP de ${getSkill(newSkillId).name}.`;
+      }
+    } else {
+      if (oldXp > 0) {
+        awardXp(oldSkillId, -oldXp, { reason: `Entrenamiento editado · ${values.type}`, note });
+      }
+      if (newXp > 0) {
+        awardXp(newSkillId, newXp, { reason: `Entrenamiento editado · ${values.type}`, note });
+      }
+      message = `Entrenamiento actualizado: ${formatNum(newXp)} XP pasan de ${getSkill(oldSkillId) ? getSkill(oldSkillId).name : 'la habilidad anterior'} a ${getSkill(newSkillId).name}.`;
+    }
+    workout.type = values.type;
+    workout.kind = values.kind;
+    workout.skill = newSkillId;
+    workout.minutes = values.minutes;
+    workout.notes = values.notes;
+    workout.date = values.date;
+    workout.xp = newXp;
+    workout.updatedAt = isoNow();
+    closeDialog();
+    focusAfterRender = `[data-action="workout-edit"][data-workout-id="${workout.id}"]`;
+    commit(message);
   }
 
   function requestDeleteWorkout(workoutId) {
     const workout = workoutById(workoutId);
     if (!workout) return;
+    const skillId = state.skills[workout.skill] ? workout.skill : 'fitness';
+    const skillName = getSkill(skillId) ? getSkill(skillId).name : 'Fuerza';
     openConfirm({
       title: 'Eliminar entrenamiento',
-      messageHtml: `<p>¿Eliminar «${esc(workout.type)}» del ${esc(formatDateShort(workout.date))}?</p><p class="hint">Se retirarán <strong>${formatNum(workout.xp)} XP</strong> de Fuerza.</p>`,
+      messageHtml: `<p>¿Eliminar «${esc(workout.type)}» del ${esc(formatDateShort(workout.date))}?</p><p class="hint">Se retirarán <strong>${formatNum(workout.xp)} XP</strong> de ${esc(skillName)}.</p>`,
       confirmLabel: 'Eliminar entrenamiento',
       onConfirm: () => {
         const current = workoutById(workoutId);
         if (!current) return;
+        const currentSkillId = state.skills[current.skill] ? current.skill : 'fitness';
         state.workouts = state.workouts.filter(item => item.id !== workoutId);
-        awardXp('fitness', -current.xp, {
+        awardXp(currentSkillId, -current.xp, {
           reason: `Entrenamiento eliminado · ${current.type}`,
           note: `${formatNum(current.minutes)} min`
         });
-        focusAfterRender = '#workoutType';
+        focusAfterRender = '#workoutKind';
         commit('Entrenamiento eliminado. Se retiró su XP.');
       }
     });
@@ -4013,54 +4724,201 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     });
   }
 
+  function bossTypeOptions(selected) {
+    return Object.entries(BOSS_TYPES).map(([value, meta]) =>
+      `<option value="${value}"${value === selected ? ' selected' : ''}>${esc(meta.label)} · ${formatNum(meta.xp)} XP</option>`
+    ).join('');
+  }
+
+  function bossStatusOptions(selected) {
+    return Object.entries(BOSS_STATUS).map(([value, meta]) =>
+      `<option value="${value}"${value === selected ? ' selected' : ''}>${esc(meta.label)}</option>`
+    ).join('');
+  }
+
+  function bossSkillOptions(selected) {
+    return skillList().map(skill =>
+      `<option value="${escAttr(skill.id)}"${skill.id === selected ? ' selected' : ''}>${esc(skill.name)}</option>`
+    ).join('');
+  }
+
+  function openBossDialog(entryId = null) {
+    const existing = entryId ? state.bossLog.find(item => item.id === entryId) : null;
+    if (entryId && !existing) return;
+    const type = existing && BOSS_TYPES[existing.type] ? existing.type : 'interview';
+    const typeMeta = BOSS_TYPES[type];
+    const status = existing && BOSS_STATUS[existing.status] ? existing.status : 'pendiente';
+    const skill = existing && state.skills[existing.skill] ? existing.skill : typeMeta.skill;
+    const xp = existing ? existing.xp : typeMeta.xp;
+    const date = existing ? existing.date : todayStr();
+    const body = `
+      <div class="dialog-head">
+        <span class="skill-icon">${icon('trophy')}</span>
+        <div>
+          <span class="eyebrow">Boss Log</span>
+          <h2 id="dialogTitle">${existing ? 'Editar evento Boss' : 'Nuevo evento Boss'}</h2>
+          <p>Entrevistas, exámenes de conducir, torneos de vóley, exámenes de cinturón o cualquier reto personal. La XP asociada se acredita solo cuando el estado es «Victoria».</p>
+        </div>
+      </div>
+      <form id="bossForm" data-boss-id="${existing ? escAttr(existing.id) : ''}" data-last-type="${escAttr(type)}" novalidate>
+        <div class="form-grid">
+          <div class="field fg-full">
+            <label for="bossName">Nombre <span aria-hidden="true">*</span></label>
+            <input id="bossName" name="name" type="text" maxlength="120" value="${existing ? escAttr(existing.name) : ''}" placeholder="Ej. Entrevista en Acme, examen teórico DGT, torneo de arena…" autocomplete="off" data-autofocus required>
+          </div>
+          <div class="field fg-4">
+            <label for="bossType">Tipo</label>
+            <select id="bossType" name="type" required>${bossTypeOptions(type)}</select>
+          </div>
+          <div class="field fg-4">
+            <label for="bossDate">Fecha</label>
+            <input id="bossDate" name="date" type="date" value="${escAttr(date)}" required>
+          </div>
+          <div class="field fg-4">
+            <label for="bossStatus">Estado</label>
+            <select id="bossStatus" name="status" required>${bossStatusOptions(status)}</select>
+          </div>
+          <div class="field fg-4">
+            <label for="bossXp">XP asociada</label>
+            <input id="bossXp" name="xp" type="number" min="0" max="${MAX_BOSS_XP}" step="1" inputmode="numeric" value="${xp}" required>
+          </div>
+          <div class="field fg-4">
+            <label for="bossSkill">Habilidad que recibe la XP</label>
+            <select id="bossSkill" name="skill" required>${bossSkillOptions(skill)}</select>
+          </div>
+          <div class="field fg-4">
+            <label for="bossNotes">Notas <span class="optional">(opcional)</span></label>
+            <input id="bossNotes" name="notes" type="text" maxlength="500" value="${existing ? escAttr(existing.notes) : ''}" placeholder="Resultado, siguiente paso…" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-footer">
+          <p class="hint" id="bossXpPreview" aria-live="polite"></p>
+          <button type="submit" class="btn btn--primary">${icon(existing ? 'check' : 'plus')} ${existing ? 'Guardar cambios' : 'Registrar evento'}</button>
+        </div>
+        <p class="form-error" id="dialogError" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn--ghost" data-action="close-dialog">Cancelar</button>
+        </div>
+      </form>`;
+    openDialog(body);
+    updateBossXpPreview();
+  }
+
   function submitBossForm(form) {
-    const type = String(form.elements.namedItem('type')?.value || '');
-    const company = cleanStr(form.elements.namedItem('company')?.value, 100);
-    const role = cleanStr(form.elements.namedItem('role')?.value, 120);
-    const date = String(form.elements.namedItem('date')?.value || '');
-    const notes = cleanStr(form.elements.namedItem('notes')?.value, 500);
-    if (!['offer', 'interview'].includes(type)) { setFormError(form, 'Elige el tipo de movimiento.'); return; }
-    if (!company) { setFormError(form, 'Indica la empresa u organización.'); form.elements.namedItem('company')?.focus(); return; }
-    if (!isValidDateStr(date)) { setFormError(form, 'Elige una fecha válida.'); form.elements.namedItem('date')?.focus(); return; }
-    if (date > todayStr()) { setFormError(form, 'No puedes registrar un movimiento en el futuro.'); form.elements.namedItem('date')?.focus(); return; }
+    const field = name => form.elements.namedItem(name);
+    const invalid = (message, name) => {
+      setFormError(form, message);
+      if (name && field(name)) field(name).focus();
+    };
+    const bossId = form.dataset.bossId || '';
+    const existing = bossId ? state.bossLog.find(item => item.id === bossId) : null;
+    if (bossId && !existing) { invalid('Este evento ya no existe. Cierra la ventana e inténtalo de nuevo.'); return; }
+    const name = cleanStr(field('name')?.value, 120);
+    const type = String(field('type')?.value || '');
+    const date = String(field('date')?.value || '');
+    const status = String(field('status')?.value || '');
+    const xp = toNonNegInt(field('xp')?.value);
+    const skillId = String(field('skill')?.value || '');
+    const notes = cleanStr(field('notes')?.value, 500);
+    if (!name) { invalid('El nombre del evento es obligatorio.', 'name'); return; }
+    if (!BOSS_TYPES[type]) { invalid('Elige un tipo de evento válido.', 'type'); return; }
+    if (!isValidDateStr(date)) { invalid('Elige una fecha válida.', 'date'); return; }
+    if (!BOSS_STATUS[status]) { invalid('Elige un estado válido.', 'status'); return; }
+    if (xp === null || xp > MAX_BOSS_XP) { invalid(`La XP asociada debe ser un entero entre 0 y ${formatNum(MAX_BOSS_XP)}.`, 'xp'); return; }
+    if (!getSkill(skillId)) { invalid('Elige la habilidad que recibe la XP.', 'skill'); return; }
     setFormError(form, '');
-    const xp = type === 'interview' ? INTERVIEW_XP : OFFER_XP;
-    state.bossLog.push({
-      id: uid('j'),
-      type,
-      company,
-      role,
-      date,
-      notes,
-      xp,
-      createdAt: isoNow()
-    });
-    awardXp('mercado_laboral', xp, {
-      reason: `${type === 'interview' ? 'Entrevista' : 'Oferta enviada'} · ${company}`,
-      note: [role, date === todayStr() ? '' : formatDateShort(date), notes].filter(Boolean).join(' · ')
-    });
-    focusAfterRender = '#bossCompany';
-    commit(`${type === 'interview' ? 'Entrevista registrada' : 'Oferta registrada'}: +${formatNum(xp)} XP para Empleo / CV.`);
+
+    const now = isoNow();
+    const meta = BOSS_TYPES[type];
+    const previousAwarded = existing ? Math.max(0, Number(existing.awardedXp) || 0) : 0;
+    const previousSkill = existing && state.skills[existing.skill] ? existing.skill : 'mercado_laboral';
+    const newAwarded = status === 'victoria' ? xp : 0;
+    const reason = `Boss Log · ${name}`;
+    const eventNote = `${meta.short} · ${BOSS_STATUS[status].label}${date === todayStr() ? '' : ` · ${formatDateShort(date)}`}`;
+    let awardText = '';
+
+    if (existing) {
+      existing.name = name;
+      existing.type = type;
+      existing.date = date;
+      existing.status = status;
+      existing.xp = xp;
+      existing.awardedXp = newAwarded;
+      existing.skill = skillId;
+      existing.notes = notes;
+      existing.company = existing.company || name;
+      existing.updatedAt = now;
+      if (previousSkill === skillId) {
+        const delta = newAwarded - previousAwarded;
+        if (delta !== 0) {
+          awardXp(skillId, delta, { reason: `${reason} (ajuste)`, note: eventNote });
+          awardText = delta > 0
+            ? ` +${formatNum(delta)} XP para ${getSkill(skillId).name}.`
+            : ` Se retiraron ${formatNum(Math.abs(delta))} XP de ${getSkill(skillId).name}.`;
+        }
+      } else {
+        if (previousAwarded > 0) {
+          awardXp(previousSkill, -previousAwarded, { reason: `${reason} (ajuste)`, note: eventNote });
+        }
+        if (newAwarded > 0) {
+          awardXp(skillId, newAwarded, { reason: `${reason} (ajuste)`, note: eventNote });
+        }
+        awardText = newAwarded > 0 ? ` +${formatNum(newAwarded)} XP para ${getSkill(skillId).name}.` : '';
+      }
+      closeDialog();
+      focusAfterRender = '#bossName';
+      commit(`Evento actualizado.${awardText}`);
+    } else {
+      const entry = {
+        id: uid('j'),
+        name,
+        type,
+        date,
+        status,
+        xp,
+        awardedXp: newAwarded,
+        skill: skillId,
+        notes,
+        company: name,
+        role: '',
+        createdAt: now,
+        updatedAt: now
+      };
+      state.bossLog.push(entry);
+      if (newAwarded > 0) {
+        awardXp(skillId, newAwarded, { reason, note: eventNote });
+        awardText = ` +${formatNum(newAwarded)} XP para ${getSkill(skillId).name}.`;
+      }
+      closeDialog();
+      focusAfterRender = '#bossName';
+      commit(`Evento registrado.${awardText}`);
+    }
   }
 
   function requestDeleteBossEntry(entryId) {
     const entry = state.bossLog.find(item => item.id === entryId);
     if (!entry) return;
-    const label = entry.type === 'interview' ? 'la entrevista' : 'la oferta enviada';
+    const meta = BOSS_TYPES[entry.type] || BOSS_TYPES.otro;
+    const skill = getSkill(entry.skill) || getSkill(meta.skill) || { name: 'la habilidad' };
+    const awarded = Math.max(0, Number(entry.awardedXp) || 0);
     openConfirm({
-      title: 'Eliminar movimiento',
-      messageHtml: `<p>¿Eliminar ${label} de «${esc(entry.company)}»?</p><p class="hint">Se retirarán <strong>${formatNum(entry.xp)} XP</strong> de Empleo / CV.</p>`,
-      confirmLabel: 'Eliminar movimiento',
+      title: 'Eliminar evento Boss',
+      messageHtml: `<p>¿Eliminar «${esc(entry.name)}» (${esc(meta.short)})?</p>${awarded > 0
+        ? `<p class="hint">Se retirarán <strong>${formatNum(awarded)} XP</strong> de ${esc(skill.name)}.</p>`
+        : '<p class="hint">Este evento no tiene XP acreditada.</p>'}`,
+      confirmLabel: 'Eliminar evento',
       onConfirm: () => {
         const current = state.bossLog.find(item => item.id === entryId);
         if (!current) return;
         state.bossLog = state.bossLog.filter(item => item.id !== entryId);
-        awardXp('mercado_laboral', -current.xp, {
-          reason: `${current.type === 'interview' ? 'Entrevista eliminada' : 'Oferta eliminada'} · ${current.company}`,
-          note: 'Se retiró la XP del movimiento.'
-        });
-        focusAfterRender = '#bossCompany';
-        commit('Movimiento eliminado. Se retiró su XP.');
+        if (awarded > 0) {
+          awardXp(entry.skill && state.skills[entry.skill] ? entry.skill : 'mercado_laboral', -awarded, {
+            reason: `Evento Boss eliminado · ${current.name}`,
+            note: 'Se retiró la XP del evento.'
+          });
+        }
+        focusAfterRender = '#bossName';
+        commit(awarded > 0 ? 'Evento eliminado. Se retiró su XP.' : 'Evento eliminado.');
       }
     });
   }
@@ -4094,14 +4952,17 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   function renderHeader() {
     if (!state) return;
     const stats = computeStats();
+    const skillCount = skillList().length;
+    const maxTotalLevel = skillCount * MAX_LEVEL;
     setText('totalLevel', formatNum(stats.totalLevel));
-    setText('totalLevelMax', `/ ${formatNum(MAX_TOTAL_LEVEL)}`);
+    setText('totalLevelMax', `/ ${formatNum(maxTotalLevel)}`);
+    setText('totalLevelSub', `${formatNum(skillCount)} habilidades · nivel máximo ${MAX_LEVEL}`);
     setText('totalXp', formatNum(stats.totalXp));
     setText('currentStreak', formatNum(stats.currentStreak));
     setText('streakUnit', stats.currentStreak === 1 ? 'día' : 'días');
     setText('streakSub', `Mejor racha: ${formatNum(stats.bestStreak)} ${stats.bestStreak === 1 ? 'día' : 'días'}`);
     const levelStat = $('#totalLevelStat');
-    if (levelStat) levelStat.setAttribute('aria-label', `Nivel total: ${stats.totalLevel} de ${MAX_TOTAL_LEVEL}`);
+    if (levelStat) levelStat.setAttribute('aria-label', `Nivel total: ${stats.totalLevel} de ${maxTotalLevel}`);
     const xpStat = $('#totalXpStat');
     if (xpStat) xpStat.setAttribute('aria-label', `XP total: ${formatNum(stats.totalXp)} XP`);
     const streakStat = $('#streakStat');
@@ -4168,7 +5029,8 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   function renderSkillsPanel() {
     const panel = $('#panel-habilidades');
     if (!panel) return;
-    const cards = SKILLS.map(skill => {
+    const skills = skillList();
+    const cards = skills.map(skill => {
       const xp = Math.max(0, Number(state.skills[skill.id] && state.skills[skill.id].xp) || 0);
       const progress = skillProgress(xp);
       const fill = progress.max ? 100 : progress.percent;
@@ -4197,10 +5059,14 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
           <h2>Habilidades</h2>
           <p>Pulsa una habilidad para registrar XP. Cada nivel sigue la escala de experiencia de Old School RuneScape y tu progreso se guarda al instante.</p>
         </div>
-        <div class="section-actions"><span class="badge badge--neutral">${SKILLS.length} habilidades</span></div>
+        <div class="section-actions">
+          <span class="badge badge--neutral">${skills.length} habilidades</span>
+          <button type="button" class="btn btn--primary btn--small" data-action="skill-add" title="Añadir una habilidad con su nombre y XP inicial">${icon('plus')} Nueva habilidad</button>
+          <button type="button" class="btn btn--ghost btn--small" data-action="manage-skills">${icon('pencil')} Renombrar / eliminar</button>
+        </div>
       </div>
       <div class="skill-grid">${cards}</div>
-      <p class="footnote"><strong>Escala OSRS:</strong> nivel 92 = 6.517.253 XP · nivel 99 = 13.034.431 XP. La barra muestra el avance desde el nivel actual hasta el siguiente. Al alcanzar el nivel 99 se marca como nivel máximo.</p>
+      <p class="footnote"><strong>Escala OSRS:</strong> nivel 92 = 6.517.253 XP · nivel 99 = 13.034.431 XP. La barra muestra el avance desde el nivel actual hasta el siguiente. Al alcanzar el nivel 99 se marca como nivel máximo. «Nueva habilidad» permite crear una con su XP inicial. En «Renombrar / eliminar» puedes cambiar el nombre de cualquier habilidad o eliminarla con confirmación: su XP y sus referencias pasan a la habilidad que elijas.</p>
     `;
   }
 
@@ -4209,7 +5075,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
      ============================================================ */
   function dailySkillOptions(selected) {
     return `<option value=""${selected ? '' : ' selected'}>Elige habilidad…</option>` +
-      SKILLS.map(skill => `<option value="${skill.id}"${skill.id === selected ? ' selected' : ''}>${esc(skill.name)}</option>`).join('');
+      skillList().map(skill => `<option value="${skill.id}"${skill.id === selected ? ' selected' : ''}>${esc(skill.name)}</option>`).join('');
   }
 
   function renderDailyPanel() {
@@ -4249,12 +5115,31 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       </li>`;
     }).join('');
 
+    const weekday = (parseDateLocal(dailyDate) || new Date()).getDay();
+    const weeklyActiveCount = state.weeklyTemplate.filter(item => item.days.includes(weekday)).length;
+    const weeklyRows = state.weeklyTemplate.map(item => {
+      const itemDays = WEEKDAY_ORDER.map(day =>
+        `<button type="button" class="day-toggle" data-action="weekly-toggle-day" data-weekly-id="${escAttr(item.id)}" data-day="${day}" aria-pressed="${item.days.includes(day)}" aria-label="${WEEKDAY_NAMES[day]}" title="${WEEKDAY_NAMES[day]}">${WEEKDAY_LABELS[day]}</button>`
+      ).join('');
+      return `<div class="weekly-row" data-weekly-id="${escAttr(item.id)}">
+        <div class="weekly-main">
+          <input type="text" class="weekly-title" data-weekly-field="title" data-weekly-id="${escAttr(item.id)}" value="${escAttr(item.title)}" maxlength="120" placeholder="Nombre del hábito" autocomplete="off" aria-label="Nombre del hábito semanal">
+          <div class="weekly-meta">
+            <select data-weekly-field="skill" data-weekly-id="${escAttr(item.id)}" aria-label="Habilidad que recibe la XP de ${escAttr(item.title)}">${dailySkillOptions(item.skill)}</select>
+            <label class="mission-xp"><input type="number" min="1" max="${MAX_MISSION_XP}" step="1" inputmode="numeric" data-weekly-field="xp" data-weekly-id="${escAttr(item.id)}" value="${item.xp}" aria-label="XP del hábito ${escAttr(item.title)}"><span>XP</span></label>
+          </div>
+          <div class="weekly-days" role="group" aria-label="Días activos de ${escAttr(item.title)}">${itemDays}</div>
+        </div>
+        <button type="button" class="icon-btn icon-btn--danger icon-btn--small weekly-delete" data-action="weekly-delete" data-weekly-id="${escAttr(item.id)}" aria-label="Eliminar hábito de la plantilla: ${escAttr(item.title)}" title="Eliminar hábito">${icon('trash')}</button>
+      </div>`;
+    }).join('');
+
     panel.innerHTML = `
       <div class="section-head">
         <div>
           <span class="section-kicker">Constancia diaria</span>
           <h2>Misiones diarias</h2>
-          <p>Marca una misión para reclamar su XP. Si la desmarcas, se retira esa recompensa. Cada fecha guarda su propio checklist y puedes editar nombre, habilidad y XP.</p>
+          <p>Marca una misión para reclamar su XP. Cada fecha guarda su propio checklist de nombre, habilidad y XP. La plantilla semanal decide qué hábitos se precargan en cada día de la semana.</p>
         </div>
         <div class="section-actions">
           <button type="button" class="btn btn--primary" data-action="add-mission">${icon('plus')} Añadir misión</button>
@@ -4286,6 +5171,20 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
           <button type="button" class="btn btn--ghost btn--small" data-action="daily-today"${dailyDate === today ? ' disabled' : ''}>Hoy</button>
         </div>
       </div>
+      <details class="weekly-template"${weeklyPanelOpen ? ' open' : ''}>
+        <summary>
+          <span class="weekly-summary-title"><strong>Plantilla semanal</strong> <span class="badge badge--neutral">${state.weeklyTemplate.length} hábitos</span></span>
+          <span class="weekly-summary-hint">${formatNum(weeklyActiveCount)} ${weeklyActiveCount === 1 ? 'activo' : 'activos'} el ${WEEKDAY_NAMES[weekday].toLowerCase()} · pulsa para editar</span>
+        </summary>
+        <div class="weekly-body">
+          <p class="hint">Configura tus hábitos y los días en que toca cada uno. Al abrir una fecha nueva, sus misiones se crean con los hábitos de ese día. «Aplicar a este día» los añade a la fecha seleccionada sin duplicar los que ya están.</p>
+          ${weeklyRows ? `<div class="weekly-list">${weeklyRows}</div>` : '<p class="quest-helper">La plantilla está vacía. Añade tu primer hábito.</p>'}
+          <div class="weekly-actions">
+            <button type="button" class="btn btn--dashed btn--small" data-action="weekly-add">${icon('plus')} Añadir hábito</button>
+            <button type="button" class="btn btn--ghost btn--small" data-action="weekly-apply-day">${icon('calendar-check')} Aplicar plantilla a este día</button>
+          </div>
+        </div>
+      </details>
       ${tasks.length
         ? `<ul class="mission-list">${rows}</ul>
            <div class="add-row"><button type="button" class="btn btn--dashed" data-action="add-mission">${icon('plus')} Añadir otra misión</button></div>`
@@ -4300,13 +5199,21 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   function renderQuestsPanel() {
     const panel = $('#panel-entregas');
     if (!panel) return;
-    const quests = [...state.quests].sort((a, b) =>
+    const allQuests = state.quests;
+    const horizonCounts = Object.fromEntries(QUEST_HORIZON_ORDER.map(key => [
+      key,
+      allQuests.filter(quest => quest.horizon === key).length
+    ]));
+    if (questHorizonFilter !== 'all' && !QUEST_HORIZONS[questHorizonFilter]) questHorizonFilter = 'all';
+    const quests = [...allQuests].filter(quest =>
+      questHorizonFilter === 'all' || quest.horizon === questHorizonFilter
+    ).sort((a, b) =>
       Number(a.claimed) - Number(b.claimed) ||
       a.due.localeCompare(b.due) ||
       a.title.localeCompare(b.title, 'es')
     );
     const cards = quests.map(quest => {
-      const skill = SKILL_MAP[quest.skill] || SKILLS[0];
+      const skill = getSkill(quest.skill) || skillList()[0];
       const done = quest.milestones.filter(milestone => milestone.done).length;
       const total = quest.milestones.length;
       const percent = total > 0 ? Math.round((done / total) * 100) : (quest.claimed ? 100 : 0);
@@ -4332,11 +5239,17 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         <div class="quest-top">
           <span class="skill-icon">${icon(skill.icon)}</span>
           <div class="quest-heading">
-            <span class="quest-kicker">Entrega · ${esc(skill.name)}</span>
-            <h3>${esc(quest.title)}</h3>
+            <span class="quest-kicker">${esc((QUEST_HORIZONS[quest.horizon] || QUEST_HORIZONS.corto).label)} · ${esc(skill.name)}</span>
+            <input type="text" class="quest-title-input" data-quest-field="title" data-quest-id="${escAttr(quest.id)}" value="${escAttr(quest.title)}" maxlength="120" autocomplete="off" aria-label="Título de la entrega ${escAttr(quest.title)}"${quest.claimed ? ' disabled' : ''}>
           </div>
           <span class="badge badge--${info.badge}" data-quest-due>${esc(info.text)}</span>
         </div>
+        <label class="field quest-horizon-field">
+          <span class="field-label">Horizonte temporal</span>
+          <select data-quest-field="horizon" data-quest-id="${escAttr(quest.id)}" aria-label="Horizonte temporal de ${escAttr(quest.title)}"${quest.claimed ? ' disabled' : ''}>
+            ${QUEST_HORIZON_ORDER.map(key => `<option value="${key}"${quest.horizon === key ? ' selected' : ''}>${QUEST_HORIZONS[key].label}</option>`).join('')}
+          </select>
+        </label>
         <div class="quest-fields">
           <label class="field">
             <span class="field-label">Fecha límite</span>
@@ -4357,21 +5270,34 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       </article>`;
     }).join('');
 
+    const horizonChip = (value, label, count) => `<button type="button" class="filter-chip" data-action="quest-horizon-filter" data-horizon="${value}" aria-pressed="${questHorizonFilter === value}">${label} ${icon('flag')} <span class="filter-count">${count}</span></button>`;
+    const horizonFilter = `
+      <div class="quest-horizon-bar">
+        <div class="filter-group" role="group" aria-label="Filtrar entregas por horizonte temporal">
+          ${horizonChip('all', 'Todas', allQuests.length)}
+          ${QUEST_HORIZON_ORDER.map(key => horizonChip(key, QUEST_HORIZONS[key].label, horizonCounts[key])).join('')}
+        </div>
+      </div>`;
+    const horizonLabel = questHorizonFilter === 'all' ? '' : QUEST_HORIZONS[questHorizonFilter].label;
+
     panel.innerHTML = `
       <div class="section-head">
         <div>
           <span class="section-kicker">Entregas y plazos</span>
           <h2>Quests / Entregas</h2>
-          <p>Tres frentes con fecha propia. Marca los hitos, mantén las fechas a la vista y reclama la recompensa cuando la entrega esté lista. Las fechas y recompensas son editables.</p>
+          <p>Organiza tus entregas por horizonte temporal: corto, medio y largo plazo. Cada quest tiene fecha límite con cuenta atrás, hitos propios y una recompensa de XP.</p>
         </div>
         <div class="section-actions">
           <button type="button" class="btn btn--primary" data-action="quest-add">${icon('plus')} Añadir entrega</button>
         </div>
       </div>
+      ${horizonFilter}
       ${quests.length
         ? `<div class="quest-grid">${cards}</div>`
-        : `<div class="empty-state">${icon('flag')}<h3>No hay entregas</h3><p>Añade una entrega con su fecha, sus hitos y su recompensa para empezar a seguirla.</p><button type="button" class="btn btn--primary" data-action="quest-add">${icon('plus')} Añadir la primera entrega</button></div>`}
-      <p class="footnote"><strong>Cómo funciona:</strong> la XP se abona solo al pulsar «Reclamar» con todos los hitos marcados. Si reabres o eliminas una entrega completada, se retira su recompensa. Los hitos iniciales son una plantilla editable: ajústalos a tu entrega real. Las fechas iniciales son 7 de enero, 10 de marzo y 10 de junio de 2027, y puedes cambiarlas en cada tarjeta.</p>
+        : allQuests.length === 0
+          ? `<div class="empty-state">${icon('flag')}<h3>No hay entregas</h3><p>Añade una entrega con su fecha, sus hitos y su recompensa para empezar a seguirla.</p><button type="button" class="btn btn--primary" data-action="quest-add">${icon('plus')} Añadir la primera entrega</button></div>`
+          : `<div class="empty-state">${icon('flag')}<h3>Sin entregas en ${esc(horizonLabel)}</h3><p>Cambia de horizonte o añade una nueva entrega en este plazo.</p><button type="button" class="btn btn--ghost btn--small" data-action="quest-horizon-filter" data-horizon="all">Ver todas</button></div>`}
+      <p class="footnote"><strong>Cómo funciona:</strong> la XP se abona solo al pulsar «Reclamar» con todos los hitos marcados. Las plantillas iniciales están precargadas sin hitos completados ni recompensas reclamadas; edita títulos, fechas, horizonte y recompensa a tu gusto. Las fechas propuestas se muestran en cada tarjeta con su cuenta atrás.</p>
     `;
   }
 
@@ -4384,68 +5310,81 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     const today = todayStr();
     const workouts = [...state.workouts].sort((a, b) =>
       b.date.localeCompare(a.date) ||
-      String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+      String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''))
     );
     const totalMinutes = workouts.reduce((sum, item) => sum + item.minutes, 0);
     const totalXp = workouts.reduce((sum, item) => sum + item.xp, 0);
     const list = workouts.length
-      ? `<ul class="record-list">${workouts.map(workout => `<li class="record-item">
-          <span class="record-icon">${icon('dumbbell')}</span>
+      ? `<ul class="record-list">${workouts.map(workout => {
+          const kindMeta = WORKOUT_KINDS[workout.kind] || null;
+          const skill = getSkill(workout.skill) || getSkill('fitness') || { name: 'Fuerza' };
+          const kindBadge = kindMeta && kindMeta.label !== workout.type
+            ? `<span class="badge badge--neutral">${esc(kindMeta.label)}</span>`
+            : '';
+          return `<li class="record-item">
+          <span class="record-icon">${icon(kindMeta ? kindMeta.icon : 'dumbbell')}</span>
           <div class="record-copy">
-            <div class="record-title"><span>${esc(workout.type)}</span><span class="badge badge--neutral">${formatNum(workout.minutes)} min</span></div>
-            <div class="record-meta">${icon('calendar')}<time datetime="${escAttr(workout.date)}">${esc(formatDateShort(workout.date))}</time></div>
+            <div class="record-title"><span>${esc(workout.type)}</span>${kindBadge}<span class="badge badge--neutral">${formatNum(workout.minutes)} min</span></div>
+            <div class="record-meta">${icon('calendar')}<time datetime="${escAttr(workout.date)}">${esc(formatDateShort(workout.date))}</time><span aria-hidden="true">·</span><span>${esc(skill.name)}</span></div>
             ${workout.notes ? `<p class="record-note">${esc(workout.notes)}</p>` : ''}
           </div>
           <div class="record-side">
             <span class="xp-chip">+${formatNum(workout.xp)} XP</span>
+            <button type="button" class="icon-btn icon-btn--small" data-action="workout-edit" data-workout-id="${escAttr(workout.id)}" aria-label="Editar entrenamiento: ${escAttr(workout.type)}" title="Editar entrenamiento">${icon('pencil')}</button>
             <button type="button" class="icon-btn icon-btn--danger icon-btn--small" data-action="workout-delete" data-workout-id="${escAttr(workout.id)}" aria-label="Eliminar entrenamiento: ${escAttr(workout.type)}" title="Eliminar entrenamiento">${icon('trash')}</button>
           </div>
-        </li>`).join('')}</ul>`
-      : `<div class="empty-state">${icon('dumbbell')}<h3>Todavía no hay entrenamientos</h3><p>Registra tu primera sesión arriba; se sumará a Fuerza al instante y quedará en tu historial.</p></div>`;
+        </li>`;
+        }).join('')}</ul>`
+      : `<div class="empty-state">${icon('dumbbell')}<h3>Todavía no hay entrenamientos</h3><p>Registra tu primera sesión arriba; su XP se sumará a la habilidad de la disciplina y quedará en tu historial.</p></div>`;
 
     panel.innerHTML = `
       <div class="section-head">
         <div>
           <span class="section-kicker">Fuerza en movimiento</span>
           <h2>Workouts</h2>
-          <p>Registra lo que entrenas. Cada minuto suma 1 XP para Fuerza; el tipo, la duración y las notas quedan guardados.</p>
+          <p>Registra lo que entrenas y etiqueta la disciplina: cada minuto suma 1 XP a la habilidad correspondiente (Fuerza, Taekwondo o Vóley Playa). El detalle, la duración y las notas quedan guardados.</p>
         </div>
         <div class="section-actions"><span class="badge badge--neutral">1 min = 1 XP</span></div>
       </div>
       <div class="stat-strip">
         <div class="mini-stat"><span class="mini-icon">${icon('dumbbell')}</span><div class="mini-stat-copy"><span class="mini-label">Entrenamientos</span><div class="mini-value"><strong>${formatNum(workouts.length)}</strong><small>${workouts.length === 1 ? 'sesión' : 'sesiones'}</small></div><span class="mini-sub">Registrados en total</span></div></div>
         <div class="mini-stat"><span class="mini-icon">${icon('history')}</span><div class="mini-stat-copy"><span class="mini-label">Tiempo entrenado</span><div class="mini-value"><strong>${formatNum(totalMinutes)}</strong><small>min</small></div><span class="mini-sub">${totalMinutes >= 60 ? `${formatNum(Math.floor(totalMinutes / 60))} h ${formatNum(totalMinutes % 60)} min` : 'Minutos acumulados'}</span></div></div>
-        <div class="mini-stat"><span class="mini-icon">${icon('chart')}</span><div class="mini-stat-copy"><span class="mini-label">XP ganada con workouts</span><div class="mini-value"><strong>${formatNum(totalXp)}</strong><small>XP</small></div><span class="mini-sub">Ya incluida en Fuerza</span></div></div>
+        <div class="mini-stat"><span class="mini-icon">${icon('chart')}</span><div class="mini-stat-copy"><span class="mini-label">XP ganada con workouts</span><div class="mini-value"><strong>${formatNum(totalXp)}</strong><small>XP</small></div><span class="mini-sub">Ya incluida en cada habilidad</span></div></div>
       </div>
       <form class="entry-form" id="workoutForm" novalidate>
-        <div class="form-title-row"><h3>Registrar entrenamiento</h3><span class="formula-chip">1 minuto = 1 XP · Fuerza</span></div>
+        <div class="form-title-row"><h3>Registrar entrenamiento</h3><span class="formula-chip">1 minuto = 1 XP · según disciplina</span></div>
         <div class="form-grid">
           <div class="field fg-3">
-            <label for="workoutType">Tipo</label>
-            <input id="workoutType" name="type" type="text" maxlength="80" placeholder="Fuerza, carrera, movilidad…" autocomplete="off" list="workoutTypeList" required>
+            <label for="workoutKind">Disciplina / etiqueta</label>
+            <select id="workoutKind" name="kind" required>
+              ${Object.entries(WORKOUT_KINDS).map(([value, meta]) => `<option value="${value}">${esc(meta.label)} · ${esc(getSkill(meta.skill) ? getSkill(meta.skill).name : 'Fuerza')}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field fg-3">
+            <label for="workoutType">Detalle <span class="optional">(opcional)</span></label>
+            <input id="workoutType" name="type" type="text" maxlength="80" placeholder="Técnica, partido, ruta…" autocomplete="off">
           </div>
           <div class="field fg-2">
             <label for="workoutMinutes">Duración (min)</label>
             <input id="workoutMinutes" name="minutes" type="number" min="1" max="1440" step="1" inputmode="numeric" placeholder="30" required>
           </div>
-          <div class="field fg-3">
+          <div class="field fg-4">
             <label for="workoutDate">Fecha</label>
             <input id="workoutDate" name="date" type="date" value="${today}" max="${today}" required>
           </div>
-          <div class="field fg-4">
+          <div class="field fg-full">
             <label for="workoutNotes">Notas <span class="optional">(opcional)</span></label>
             <input id="workoutNotes" name="notes" type="text" maxlength="400" placeholder="Rutina, marcas, sensaciones…" autocomplete="off">
           </div>
         </div>
-        <datalist id="workoutTypeList"><option value="Fuerza"></option><option value="Cardio"></option><option value="Movilidad"></option><option value="Caminata"></option></datalist>
         <div class="form-footer">
-          <p class="hint" id="workoutXpPreview" aria-live="polite">Introduce la duración para ver la XP que recibirá Fuerza.</p>
+          <p class="hint" id="workoutXpPreview" aria-live="polite">Elige disciplina e introduce la duración para ver qué habilidad recibe la XP.</p>
           <button type="submit" class="btn btn--primary">${icon('plus')} Registrar entrenamiento</button>
         </div>
         <p class="form-error" id="workoutError" role="alert" hidden></p>
       </form>
       ${list}
-      <p class="footnote"><strong>Conversión:</strong> 1 minuto entrenado = 1 XP para Fuerza. Si eliminas un entrenamiento, se retira su XP y el ajuste queda reflejado en el historial.</p>
+      <p class="footnote"><strong>Conversión:</strong> 1 minuto entrenado = 1 XP. Gimnasio, Caminar, Correr, Fuerza y Movilidad suman a Fuerza; Taekwondo a Taekwondo; Vóley Playa a Vóley Playa. Usa el lápiz para editar un registro (la XP se recalcula y se traslada de habilidad si cambias la disciplina) y la papelera para eliminarlo, retirando su XP de la habilidad que la recibió.</p>
     `;
   }
 
@@ -4533,10 +5472,13 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   /* ============================================================
      Render: Boss Log / Empleo
      ============================================================ */
-  function bossXpPreviewText(type) {
-    return type === 'interview'
-      ? 'Entrevista: +50 XP para Empleo / CV.'
-      : 'Oferta enviada: +10 XP para Empleo / CV.';
+  function bossXpPreviewText(type, xp, status, skillId) {
+    const meta = BOSS_TYPES[type] || BOSS_TYPES.otro;
+    const skill = getSkill(skillId) || getSkill(meta.skill) || { name: 'la habilidad' };
+    const amount = Number.isFinite(Number(xp)) && Number(xp) >= 0 ? Number(xp) : meta.xp;
+    if (status === 'victoria') return `Victoria: se acreditarán +${formatNum(amount)} XP a ${skill.name}.`;
+    if (status === 'derrota') return `Derrota: no se acredita XP (asociada: ${formatNum(amount)} XP).`;
+    return `Pendiente: no se acredita XP hasta marcarla como Victoria (asociada: ${formatNum(amount)} XP).`;
   }
 
   function renderEmploymentPanel() {
@@ -4545,78 +5487,91 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     const today = todayStr();
     const entries = [...state.bossLog].sort((a, b) =>
       b.date.localeCompare(a.date) ||
-      String(b.createdAt || '').localeCompare(String(a.createdAt || ''))
+      String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''))
     );
-    const offers = entries.filter(item => item.type === 'offer').length;
-    const interviews = entries.filter(item => item.type === 'interview').length;
-    const totalXp = entries.reduce((sum, item) => sum + item.xp, 0);
+    const victories = entries.filter(item => item.status === 'victoria').length;
+    const pending = entries.filter(item => item.status === 'pendiente').length;
+    const defeats = entries.filter(item => item.status === 'derrota').length;
+    const totalAwarded = entries.reduce((sum, item) => sum + (Number(item.awardedXp) || 0), 0);
     const list = entries.length
       ? `<ul class="record-list">${entries.map(entry => {
-          const isInterview = entry.type === 'interview';
+          const meta = BOSS_TYPES[entry.type] || BOSS_TYPES.otro;
+          const statusMeta = BOSS_STATUS[entry.status] || BOSS_STATUS.pendiente;
+          const skill = getSkill(entry.skill) || getSkill(meta.skill) || { name: 'Habilidad' };
+          const awarded = Math.max(0, Number(entry.awardedXp) || 0);
+          const xpLabel = entry.status === 'victoria'
+            ? `+${formatNum(awarded)} XP`
+            : `${formatNum(entry.xp)} XP ${entry.status === 'pendiente' ? 'pendientes' : 'sin ganar'}`;
           return `<li class="record-item">
-            <span class="record-icon">${icon(isInterview ? 'target' : 'briefcase')}</span>
+            <span class="record-icon">${icon(meta.icon)}</span>
             <div class="record-copy">
-              <div class="record-title"><span>${esc(entry.company)}</span><span class="badge badge--${isInterview ? 'active' : 'neutral'}">${isInterview ? 'Entrevista' : 'Oferta enviada'}</span></div>
-              <div class="record-meta">${entry.role ? `<span>${esc(entry.role)}</span><span aria-hidden="true">·</span>` : ''}<time datetime="${escAttr(entry.date)}">${esc(formatDateShort(entry.date))}</time></div>
+              <div class="record-title"><span>${esc(entry.name)}</span><span class="badge badge--${statusMeta.badge}">${esc(statusMeta.label)}</span><span class="badge badge--neutral">${esc(meta.short)}</span></div>
+              <div class="record-meta"><time datetime="${escAttr(entry.date)}">${esc(formatDateShort(entry.date))}</time><span aria-hidden="true">·</span><span>${esc(skill.name)}</span>${entry.role ? `<span aria-hidden="true">·</span><span>${esc(entry.role)}</span>` : ''}</div>
               ${entry.notes ? `<p class="record-note">${esc(entry.notes)}</p>` : ''}
             </div>
             <div class="record-side">
-              <span class="xp-chip">+${formatNum(entry.xp)} XP</span>
-              <button type="button" class="icon-btn icon-btn--danger icon-btn--small" data-action="boss-delete" data-boss-id="${escAttr(entry.id)}" aria-label="Eliminar ${isInterview ? 'entrevista' : 'oferta'} de ${escAttr(entry.company)}" title="Eliminar movimiento">${icon('trash')}</button>
+              <span class="xp-chip${entry.status === 'victoria' ? '' : ' xp-chip--muted'}">${xpLabel}</span>
+              <button type="button" class="icon-btn icon-btn--small" data-action="boss-edit" data-boss-id="${escAttr(entry.id)}" aria-label="Editar evento: ${escAttr(entry.name)}" title="Editar evento">${icon('pencil')}</button>
+              <button type="button" class="icon-btn icon-btn--danger icon-btn--small" data-action="boss-delete" data-boss-id="${escAttr(entry.id)}" aria-label="Eliminar evento: ${escAttr(entry.name)}" title="Eliminar evento">${icon('trash')}</button>
             </div>
           </li>`;
         }).join('')}</ul>`
-      : `<div class="empty-state">${icon('briefcase')}<h3>Sin movimientos todavía</h3><p>Registra arriba una oferta enviada o una entrevista. Cada movimiento suma XP a Empleo / CV y queda en el Boss Log.</p></div>`;
+      : `<div class="empty-state">${icon('trophy')}<h3>Sin eventos Boss todavía</h3><p>Registra arriba una entrevista, un examen de conducir, un torneo de vóley, un examen de cinturón o cualquier reto. Cuando marques «Victoria», su XP asociada se sumará a la habilidad elegida.</p></div>`;
 
     panel.innerHTML = `
       <div class="section-head">
         <div>
-          <span class="section-kicker">Boss Log · carrera</span>
-          <h2>Boss Log / Empleo</h2>
-          <p>Anota cada oferta enviada y cada entrevista. Tu constancia sube Empleo / CV: las ofertas suman 10 XP y las entrevistas, 50 XP.</p>
+          <span class="section-kicker">Boss Log · retos y carrera</span>
+          <h2>Boss Log</h2>
+          <p>Anota tus eventos tipo boss: entrevistas de trabajo, exámenes teórico y práctico de conducir, torneos de vóley playa, exámenes de cinturón y más. Cada uno tiene fecha, estado y XP asociada.</p>
         </div>
-        <div class="section-actions"><span class="badge badge--neutral">Oferta +10 · Entrevista +50 XP</span></div>
+        <div class="section-actions"><span class="badge badge--neutral">Victoria = XP · Pendiente/Derrota = 0 XP</span></div>
       </div>
       <div class="stat-strip">
-        <div class="mini-stat"><span class="mini-icon">${icon('briefcase')}</span><div class="mini-stat-copy"><span class="mini-label">Ofertas enviadas</span><div class="mini-value"><strong>${formatNum(offers)}</strong></div><span class="mini-sub">Cada una suma +10 XP</span></div></div>
-        <div class="mini-stat"><span class="mini-icon">${icon('target')}</span><div class="mini-stat-copy"><span class="mini-label">Entrevistas</span><div class="mini-value"><strong>${formatNum(interviews)}</strong></div><span class="mini-sub">Cada una suma +50 XP</span></div></div>
-        <div class="mini-stat"><span class="mini-icon">${icon('chart')}</span><div class="mini-stat-copy"><span class="mini-label">XP ganada en Empleo</span><div class="mini-value"><strong>${formatNum(totalXp)}</strong><small>XP</small></div><span class="mini-sub">Ya incluida en Empleo / CV</span></div></div>
+        <div class="mini-stat"><span class="mini-icon">${icon('trophy')}</span><div class="mini-stat-copy"><span class="mini-label">Eventos registrados</span><div class="mini-value"><strong>${formatNum(entries.length)}</strong></div><span class="mini-sub">${formatNum(pending)} pendientes · ${formatNum(defeats)} derrotas</span></div></div>
+        <div class="mini-stat"><span class="mini-icon">${icon('target')}</span><div class="mini-stat-copy"><span class="mini-label">Victorias</span><div class="mini-value"><strong>${formatNum(victories)}</strong></div><span class="mini-sub">Las que acreditan XP</span></div></div>
+        <div class="mini-stat"><span class="mini-icon">${icon('chart')}</span><div class="mini-stat-copy"><span class="mini-label">XP ganada en el Boss Log</span><div class="mini-value"><strong>${formatNum(totalAwarded)}</strong><small>XP</small></div><span class="mini-sub">Sumada a cada habilidad elegida</span></div></div>
       </div>
-      <form class="entry-form" id="bossForm" novalidate>
-        <div class="form-title-row"><h3>Registrar movimiento</h3><span class="formula-chip">Oferta +10 XP · Entrevista +50 XP</span></div>
+      <form class="entry-form" id="bossForm" data-last-type="interview" novalidate>
+        <div class="form-title-row"><h3>Registrar evento</h3><span class="formula-chip">La XP se acredita al marcar Victoria</span></div>
         <div class="form-grid">
-          <div class="field fg-2">
+          <div class="field fg-full">
+            <label for="bossName">Nombre <span aria-hidden="true">*</span></label>
+            <input id="bossName" name="name" type="text" maxlength="120" placeholder="Ej. Entrevista en Acme, examen teórico DGT, torneo de arena…" autocomplete="off" required>
+          </div>
+          <div class="field fg-4">
             <label for="bossType">Tipo</label>
-            <select id="bossType" name="type" required>
-              <option value="offer">Oferta enviada · +10 XP</option>
-              <option value="interview">Entrevista · +50 XP</option>
-            </select>
+            <select id="bossType" name="type" required>${bossTypeOptions('interview')}</select>
           </div>
-          <div class="field fg-3">
-            <label for="bossCompany">Empresa / organización</label>
-            <input id="bossCompany" name="company" type="text" maxlength="100" placeholder="Nombre de la empresa" autocomplete="off" required>
-          </div>
-          <div class="field fg-3">
-            <label for="bossRole">Puesto / vacante <span class="optional">(opcional)</span></label>
-            <input id="bossRole" name="role" type="text" maxlength="120" placeholder="Puesto o vacante" autocomplete="off">
-          </div>
-          <div class="field fg-2">
+          <div class="field fg-4">
             <label for="bossDate">Fecha</label>
-            <input id="bossDate" name="date" type="date" value="${today}" max="${today}" required>
+            <input id="bossDate" name="date" type="date" value="${today}" required>
           </div>
-          <div class="field fg-2">
+          <div class="field fg-4">
+            <label for="bossStatus">Estado</label>
+            <select id="bossStatus" name="status" required>${bossStatusOptions('pendiente')}</select>
+          </div>
+          <div class="field fg-4">
+            <label for="bossXp">XP asociada</label>
+            <input id="bossXp" name="xp" type="number" min="0" max="${MAX_BOSS_XP}" step="1" inputmode="numeric" value="${BOSS_TYPES.interview.xp}" required>
+          </div>
+          <div class="field fg-4">
+            <label for="bossSkill">Habilidad que recibe la XP</label>
+            <select id="bossSkill" name="skill" required>${bossSkillOptions('mercado_laboral')}</select>
+          </div>
+          <div class="field fg-4">
             <label for="bossNotes">Notas <span class="optional">(opcional)</span></label>
             <input id="bossNotes" name="notes" type="text" maxlength="500" placeholder="Contacto, siguiente paso…" autocomplete="off">
           </div>
         </div>
         <div class="form-footer">
-          <p class="hint" id="bossXpPreview" aria-live="polite">${bossXpPreviewText('offer')}</p>
-          <button type="submit" class="btn btn--primary">${icon('plus')} Registrar movimiento</button>
+          <p class="hint" id="bossXpPreview" aria-live="polite">${bossXpPreviewText('interview', BOSS_TYPES.interview.xp, 'pendiente', 'mercado_laboral')}</p>
+          <button type="submit" class="btn btn--primary">${icon('plus')} Registrar evento</button>
         </div>
         <p class="form-error" id="bossError" role="alert" hidden></p>
       </form>
       ${list}
-      <p class="footnote"><strong>Recompensas:</strong> oferta enviada = 10 XP · entrevista = 50 XP para Empleo / CV. Al eliminar un movimiento se retira su XP correspondiente y queda registrado el ajuste.</p>
+      <p class="footnote"><strong>Estados:</strong> «Pendiente» no suma XP; al marcar «Victoria» se acredita la XP asociada en la habilidad elegida; «Derrota» no suma XP. Puedes editar cualquier evento con el lápiz: los cambios de estado o de XP ajustan el total automáticamente. Al eliminarlo también se retira su XP acreditada.</p>
     `;
   }
 
@@ -4638,7 +5593,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       </li>`;
     }
     if (event.kind === 'xp') {
-      const skill = SKILL_MAP[event.skill];
+      const skill = getSkill(event.skill);
       if (!skill) return '';
       const negative = event.amount < 0;
       return `<li class="event-row">
@@ -4787,7 +5742,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function openSkillDialog(skillId) {
-    const skill = SKILL_MAP[skillId];
+    const skill = getSkill(skillId);
     if (!skill) return;
     const xp = Math.max(0, Number(state.skills[skillId] && state.skills[skillId].xp) || 0);
     const progress = skillProgress(xp);
@@ -4837,13 +5792,293 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     openDialog(body);
   }
 
+  function customSkillId(name) {
+    const slug = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32);
+    const base = `custom_${slug || 'habilidad'}`;
+    let id = base;
+    let suffix = 2;
+    while (state.skills[id]) id = `${base}_${suffix++}`;
+    return id;
+  }
+
+  function skillIconOptionsHtml(selected = 'target') {
+    const iconLabels = {
+      target: 'Objetivo', chart: 'Gráfica', shield: 'Escudo', cyber: 'Ciber', briefcase: 'Maletín',
+      dumbbell: 'Pesa', taekwondo: 'Taekwondo', volley: 'Vóley', guitar: 'Guitarra', car: 'Coche',
+      book: 'Libro', meditate: 'Meditación', cap: 'Birrete', flag: 'Bandera', flame: 'Llama', trophy: 'Trofeo'
+    };
+    return SKILL_ICON_CHOICES.map(value =>
+      `<option value="${value}"${value === selected ? ' selected' : ''}>${esc(iconLabels[value] || value)}</option>`
+    ).join('');
+  }
+
+  function openNewSkillDialog() {
+    const body = `
+      <div class="dialog-head">
+        <span class="skill-icon">${icon('plus')}</span>
+        <div>
+          <span class="eyebrow">Tu personaje</span>
+          <h2 id="dialogTitle">Nueva habilidad</h2>
+          <p>Ponle nombre y la XP con la que empiezas. Se añadirá al grid de habilidades y se guardará al instante.</p>
+        </div>
+      </div>
+      <form id="addSkillForm" novalidate>
+        <div class="form-grid">
+          <div class="field fg-full">
+            <label for="newSkillName">Nombre <span aria-hidden="true">*</span></label>
+            <input id="newSkillName" name="name" type="text" maxlength="40" placeholder="Ej. Natación, Piano, Escritura…" autocomplete="off" data-autofocus required>
+          </div>
+          <div class="field fg-7">
+            <label for="newSkillIcon">Icono</label>
+            <select id="newSkillIcon" name="icon">${skillIconOptionsHtml()}</select>
+          </div>
+          <div class="field fg-5">
+            <label for="newSkillXp">XP inicial</label>
+            <input id="newSkillXp" name="xp" type="number" min="0" max="${MAX_MANUAL_XP}" step="1" inputmode="numeric" value="0" aria-describedby="newSkillXpHint">
+          </div>
+        </div>
+        <p class="hint" id="newSkillXpHint" style="margin-top:8px;">0 XP = nivel 1. La XP inicial queda registrada en el historial como alta de habilidad.</p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn--ghost" data-action="close-dialog">Cancelar</button>
+          <button type="submit" class="btn btn--primary">${icon('plus')} Añadir habilidad</button>
+        </div>
+      </form>`;
+    openDialog(body);
+  }
+
+  function openSkillsDialog() {
+    const rows = skillList().map(skill => {
+      const isCustom = !BASE_SKILL_MAP[skill.id];
+      return `<div class="skill-manage-row" data-skill-row="${escAttr(skill.id)}">
+        <span class="skill-icon">${icon(skill.icon)}</span>
+        <div class="skill-manage-copy">
+          <span class="skill-manage-kind">${isCustom ? 'Personalizada' : 'Habilidad base'} · ${esc(skill.category)}</span>
+          <input id="skillName-${escAttr(skill.id)}" type="text" maxlength="40" value="${escAttr(skill.name)}" data-skill-name-input data-skill-id="${escAttr(skill.id)}" autocomplete="off" aria-label="Nombre de la habilidad ${escAttr(skill.name)}">
+        </div>
+        <button type="button" class="btn btn--small" data-action="rename-skill" data-skill-id="${escAttr(skill.id)}">Guardar nombre</button>
+        <button type="button" class="btn btn--danger btn--small" data-action="delete-skill" data-skill-id="${escAttr(skill.id)}" aria-label="Eliminar habilidad ${escAttr(skill.name)}" title="Eliminar habilidad">${icon('trash')} Eliminar</button>
+      </div>`;
+    }).join('');
+    const body = `
+      <div class="dialog-head">
+        <span class="skill-icon">${icon('pencil')}</span>
+        <div>
+          <span class="eyebrow">Tu personaje</span>
+          <h2 id="dialogTitle">Gestionar habilidades</h2>
+          <p>Renombrar conserva la XP, las misiones, las quests y los workouts: todo apunta al identificador interno. Eliminar una habilidad reasigna sus referencias y transfiere su XP a la habilidad de destino que elijas.</p>
+        </div>
+      </div>
+      <div class="skill-manage-list">${rows}</div>
+      <div class="separator"><span>añadir habilidad personalizada</span></div>
+      <form id="addSkillForm" novalidate>
+        <div class="form-grid">
+          <div class="field fg-6">
+            <label for="newSkillName">Nombre de la nueva habilidad</label>
+            <input id="newSkillName" name="name" type="text" maxlength="40" placeholder="Ej. Natación, Piano, Escritura…" autocomplete="off" data-autofocus required>
+          </div>
+          <div class="field fg-3">
+            <label for="newSkillIcon">Icono</label>
+            <select id="newSkillIcon" name="icon">${skillIconOptionsHtml()}</select>
+          </div>
+          <div class="field fg-3">
+            <label for="newSkillXp">XP inicial</label>
+            <input id="newSkillXp" name="xp" type="number" min="0" max="${MAX_MANUAL_XP}" step="1" inputmode="numeric" value="0">
+          </div>
+        </div>
+        <p class="hint" style="margin-top:8px;">Empieza en nivel 1 con la XP inicial que indiques (0 por defecto). Podrás renombrarla o eliminarla cuando quieras.</p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn--ghost" data-action="close-dialog">Cerrar</button>
+          <button type="submit" class="btn btn--primary">${icon('plus')} Añadir habilidad</button>
+        </div>
+      </form>`;
+    openDialog(body);
+  }
+
+  function renameSkillFromDialog(skillId) {
+    const entry = state.skills[skillId];
+    if (!entry) return;
+    const input = $$('[data-skill-name-input]').find(element => element.dataset.skillId === skillId);
+    const name = cleanStr(input?.value, 40);
+    if (!name) {
+      showToast('La habilidad necesita un nombre.', 'error');
+      if (input) input.focus();
+      return;
+    }
+    const current = getSkill(skillId);
+    if (current && current.name === name) return;
+    const clash = skillList().some(skill => skill.id !== skillId && skill.name.toLocaleLowerCase('es') === name.toLocaleLowerCase('es'));
+    if (clash) {
+      showToast('Ya existe otra habilidad con ese nombre.', 'error');
+      if (input) { input.focus(); input.select(); }
+      return;
+    }
+    const base = BASE_SKILL_MAP[skillId];
+    if (base && name === base.name) delete entry.name;
+    else entry.name = name;
+    saveState();
+    renderHeader();
+    renderCurrentTab();
+    if (input) input.value = name;
+    showToast(`Habilidad renombrada: ${name}.`);
+  }
+
+  function handleAddSkillSubmit(form) {
+    const nameField = form.elements.namedItem('name');
+    const name = cleanStr(nameField?.value, 40);
+    if (!name) {
+      setFormError(form, 'Escribe un nombre para la nueva habilidad.');
+      if (nameField) nameField.focus();
+      return;
+    }
+    if (skillList().some(skill => skill.name.toLocaleLowerCase('es') === name.toLocaleLowerCase('es'))) {
+      setFormError(form, 'Ya existe una habilidad con ese nombre.');
+      if (nameField) nameField.focus();
+      return;
+    }
+    const xpField = form.elements.namedItem('xp');
+    const rawXp = xpField ? String(xpField.value ?? '').trim() : '';
+    const initialXp = rawXp === '' ? 0 : parseIntStrict(rawXp);
+    if (initialXp === null || initialXp < 0 || initialXp > MAX_MANUAL_XP) {
+      setFormError(form, `La XP inicial debe ser un entero entre 0 y ${formatNum(MAX_MANUAL_XP)}.`);
+      if (xpField) xpField.focus();
+      return;
+    }
+    const iconValue = String(form.elements.namedItem('icon')?.value || 'target');
+    const id = customSkillId(name);
+    state.skills[id] = {
+      xp: 0,
+      name,
+      icon: SKILL_ICON_CHOICES.includes(iconValue) ? iconValue : 'target',
+      category: 'Personalizada'
+    };
+    if (initialXp > 0) {
+      awardXp(id, initialXp, { reason: `Alta de habilidad · ${name}`, note: 'XP inicial de la nueva habilidad.' });
+    }
+    closeDialog();
+    focusAfterRender = `[data-skill-card][data-skill-id="${id}"]`;
+    commit(`Habilidad añadida: ${name}${initialXp > 0 ? ` (+${formatNum(initialXp)} XP)` : ''}.`);
+  }
+
+  function skillReferenceSummary(skillId) {
+    const daily = Object.values(state.daily).reduce((total, day) =>
+      total + (day && Array.isArray(day.tasks) ? day.tasks.filter(task => task.skill === skillId).length : 0), 0);
+    return {
+      quests: state.quests.filter(quest => quest.skill === skillId).length,
+      weekly: state.weeklyTemplate.filter(item => item.skill === skillId).length,
+      daily,
+      workouts: state.workouts.filter(item => item.skill === skillId).length,
+      boss: state.bossLog.filter(item => item.skill === skillId).length
+    };
+  }
+
+  function requestDeleteSkill(skillId) {
+    const skill = getSkill(skillId);
+    if (!skill) return;
+    const others = skillList().filter(item => item.id !== skillId);
+    if (others.length === 0) {
+      showToast('Debe quedar al menos una habilidad.', 'error');
+      return;
+    }
+    const xp = Math.max(0, Number(state.skills[skillId] && state.skills[skillId].xp) || 0);
+    const refs = skillReferenceSummary(skillId);
+    const refLabels = [];
+    if (refs.quests) refLabels.push(`${formatNum(refs.quests)} quest${refs.quests === 1 ? '' : 's'}`);
+    if (refs.weekly) refLabels.push(`${formatNum(refs.weekly)} hábito${refs.weekly === 1 ? '' : 's'} semanal${refs.weekly === 1 ? '' : 'es'}`);
+    if (refs.daily) refLabels.push(`${formatNum(refs.daily)} misi${refs.daily === 1 ? 'ón' : 'ones'} diaria${refs.daily === 1 ? '' : 's'}`);
+    if (refs.workouts) refLabels.push(`${formatNum(refs.workouts)} workout${refs.workouts === 1 ? '' : 's'}`);
+    if (refs.boss) refLabels.push(`${formatNum(refs.boss)} evento${refs.boss === 1 ? '' : 's'} del Boss Log`);
+    const defaultTarget = others.some(item => item.id === 'habilidades') ? 'habilidades' : others[0].id;
+    const options = others.map(item =>
+      `<option value="${escAttr(item.id)}"${item.id === defaultTarget ? ' selected' : ''}>${esc(item.name)}</option>`
+    ).join('');
+    const body = `
+      <div class="dialog-head">
+        <span class="skill-icon">${icon(skill.icon)}</span>
+        <div>
+          <span class="eyebrow">Habilidades</span>
+          <h2 id="dialogTitle">Eliminar habilidad</h2>
+        </div>
+      </div>
+      <div class="confirm-body">
+        <p>¿Eliminar <strong>${esc(skill.name)}</strong> del grid de habilidades? Desaparecerán su nombre y su nivel.</p>
+        <p class="hint">Para no perder progreso, su XP (<strong>${formatNum(xp)} XP</strong>) se transferirá a la habilidad de destino y todas sus referencias se reasignarán a ella.</p>
+        ${refLabels.length ? `<p class="hint">Se reasignarán: ${esc(refLabels.join(', '))}.</p>` : '<p class="hint">No hay misiones, quests ni registros que usen esta habilidad.</p>'}
+      </div>
+      <label class="field" style="margin-top:10px;">
+        <span class="field-label">Habilidad de destino</span>
+        <select id="skillDeleteTarget">${options}</select>
+      </label>
+      <p class="form-error" id="dialogError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--ghost" data-action="close-dialog" data-autofocus>Cancelar</button>
+        <button type="button" class="btn btn--danger-solid" data-action="confirm-delete-skill" data-skill-id="${escAttr(skillId)}">Eliminar y transferir</button>
+      </div>`;
+    openDialog(body);
+    const targetSelect = $('#skillDeleteTarget');
+    if (targetSelect) targetSelect.value = defaultTarget;
+  }
+
+  function deleteSkill(skillId) {
+    const skill = getSkill(skillId);
+    if (!skill) return;
+    const targetSelect = $('#skillDeleteTarget');
+    const targetId = targetSelect ? targetSelect.value : '';
+    if (!targetId || targetId === skillId || !getSkill(targetId)) {
+      showToast('Elige otra habilidad como destino.', 'error');
+      if (targetSelect) targetSelect.focus();
+      return;
+    }
+    if (skillList().length <= 1) {
+      showToast('Debe quedar al menos una habilidad.', 'error');
+      return;
+    }
+    let reassigned = 0;
+    for (const quest of state.quests) {
+      if (quest.skill === skillId) { quest.skill = targetId; quest.updatedAt = isoNow(); reassigned++; }
+    }
+    for (const day of Object.values(state.daily)) {
+      if (!day || !Array.isArray(day.tasks)) continue;
+      for (const task of day.tasks) {
+        if (task.skill === skillId) { task.skill = targetId; reassigned++; }
+      }
+    }
+    for (const item of state.weeklyTemplate) {
+      if (item.skill === skillId) { item.skill = targetId; item.updatedAt = isoNow(); reassigned++; }
+    }
+    for (const workout of state.workouts) {
+      if (workout.skill === skillId) { workout.skill = targetId; workout.updatedAt = isoNow(); reassigned++; }
+    }
+    for (const entry of state.bossLog) {
+      if (entry.skill === skillId) { entry.skill = targetId; entry.updatedAt = isoNow(); reassigned++; }
+    }
+    for (const event of state.events) {
+      if (event.kind === 'xp' && event.skill === skillId) event.skill = targetId;
+    }
+    const xp = Math.max(0, Number(state.skills[skillId].xp) || 0);
+    const targetName = getSkill(targetId).name;
+    delete state.skills[skillId];
+    if (xp > 0) {
+      awardXp(targetId, xp, {
+        reason: `Habilidad eliminada · ${skill.name}`,
+        note: `XP transferida a ${targetName}.`
+      });
+    }
+    closeDialog();
+    focusAfterRender = '#panel-habilidades .section-actions [data-action="skill-add"]';
+    const refsText = reassigned ? ` ${formatNum(reassigned)} ${reassigned === 1 ? 'referencia reasignada' : 'referencias reasignadas'} a ${getSkill(targetId).name}.` : '';
+    commit(`Habilidad eliminada: ${skill.name}.${refsText}${xp > 0 ? ` ${formatNum(xp)} XP transferidas.` : ''}`);
+  }
+
   function updateSkillPreview() {
     const input = $('#skillAmount');
     const preview = $('#skillPreview');
     if (!input || !preview) return;
     const form = input.closest('form');
     const skillId = form ? form.dataset.skillId : '';
-    if (!SKILL_MAP[skillId]) return;
+    if (!getSkill(skillId)) return;
     const amount = parseIntStrict(input.value);
     if (amount === null || amount < 1 || amount > MAX_MANUAL_XP) {
       preview.textContent = 'Introduce una cantidad entera mayor que 0 para ver el nuevo nivel.';
@@ -4864,7 +6099,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function addManualXp(skillId, amount, note) {
-    const skill = SKILL_MAP[skillId];
+    const skill = getSkill(skillId);
     if (!skill) return { ok: false, msg: 'No se encontró esa habilidad.' };
     if (!Number.isSafeInteger(amount) || amount < 1) {
       return { ok: false, msg: 'Introduce una cantidad entera de XP mayor que 0.' };
@@ -4878,7 +6113,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function finishManualXp(skillId, amount) {
-    const skill = SKILL_MAP[skillId];
+    const skill = getSkill(skillId);
     closeDialog();
     focusAfterRender = `[data-skill-card][data-skill-id="${skillId}"]`;
     commit(`${skill ? skill.name : 'Habilidad'}: +${formatNum(amount)} XP añadidos.`);
@@ -5098,8 +6333,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   /* ---------- Nueva entrega ---------- */
   function openQuestDialog() {
     const defaultDue = addDays(todayStr(), 30);
+    const defaultHorizon = QUEST_HORIZONS[questHorizonFilter] ? questHorizonFilter : 'corto';
     const skillOptions = `<option value="" selected>Elige habilidad…</option>` +
-      SKILLS.map(skill => `<option value="${skill.id}">${esc(skill.name)}</option>`).join('');
+      skillList().map(skill => `<option value="${skill.id}">${esc(skill.name)}</option>`).join('');
     const body = `
       <div class="dialog-head">
         <span class="skill-icon">${icon('flag')}</span>
@@ -5115,11 +6351,17 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
             <label for="questTitle">Título <span aria-hidden="true">*</span></label>
             <input id="questTitle" name="title" type="text" maxlength="120" placeholder="Ej. Entrega de la asignatura" autocomplete="off" data-autofocus required>
           </div>
-          <div class="field fg-7">
+          <div class="field fg-4">
+            <label for="questHorizon">Horizonte</label>
+            <select id="questHorizon" name="horizon" required>
+              ${QUEST_HORIZON_ORDER.map(key => `<option value="${key}"${key === defaultHorizon ? ' selected' : ''}>${QUEST_HORIZONS[key].label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field fg-4">
             <label for="questSkill">Habilidad que recibe la XP</label>
             <select id="questSkill" name="skill" required>${skillOptions}</select>
           </div>
-          <div class="field fg-5">
+          <div class="field fg-4">
             <label for="questDue">Fecha límite</label>
             <input id="questDue" name="due" type="date" value="${defaultDue}" required>
           </div>
@@ -5150,19 +6392,23 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     };
     const title = cleanStr(field('title')?.value, 120);
     const skill = String(field('skill')?.value || '');
+    const horizon = String(field('horizon')?.value || '');
     const due = String(field('due')?.value || '');
     const reward = parseIntStrict(field('rewardXp')?.value);
     const milestone = cleanStr(field('milestone')?.value, 160);
     if (!title) { invalid('El título de la entrega es obligatorio.', 'title'); return; }
-    if (!SKILL_MAP[skill]) { invalid('Elige la habilidad que recibirá la recompensa.', 'skill'); return; }
+    if (!getSkill(skill)) { invalid('Elige la habilidad que recibirá la recompensa.', 'skill'); return; }
+    if (!QUEST_HORIZONS[horizon]) { invalid('Elige un horizonte temporal válido.', 'horizon'); return; }
     if (!isValidDateStr(due)) { invalid('Elige una fecha límite válida.', 'due'); return; }
     if (reward === null || reward < 1 || reward > MAX_QUEST_REWARD) { invalid(`La recompensa debe ser un entero entre 1 y ${formatNum(MAX_QUEST_REWARD)} XP.`, 'rewardXp'); return; }
     if (!milestone) { invalid('Añade al menos un primer hito.', 'milestone'); return; }
     const now = isoNow();
     const newQuest = {
       id: uid('q'),
+      templateId: '',
       title,
       skill,
+      horizon,
       due,
       rewardXp: reward,
       milestones: [{ id: uid('mi'), title: milestone, done: false }],
@@ -5178,18 +6424,40 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   /* ---------- Previsualizaciones de formularios ---------- */
-  function updateWorkoutXpPreview(value) {
-    const preview = $('#workoutXpPreview');
-    if (!preview) return;
-    const minutes = parseIntStrict(value);
-    preview.textContent = minutes !== null && minutes > 0
-      ? `${formatNum(minutes)} min = +${formatNum(minutes * WORKOUT_XP_PER_MIN)} XP para Fuerza.`
-      : 'Introduce la duración para ver la XP que recibirá Fuerza.';
+  function workoutXpPreviewForForm(form) {
+    if (!form) return '';
+    const kind = String(form?.elements?.namedItem('kind')?.value || 'gimnasio');
+    const kindMeta = WORKOUT_KINDS[kind] || WORKOUT_KINDS.gimnasio;
+    const skill = getSkill(kindMeta.skill) || getSkill('fitness') || { name: 'Fuerza' };
+    const minutes = parseIntStrict(form?.elements?.namedItem('minutes')?.value);
+    return minutes !== null && minutes > 0
+      ? `${formatNum(minutes)} min = +${formatNum(minutes * WORKOUT_XP_PER_MIN)} XP para ${skill.name} (${kindMeta.label}).`
+      : `Elige una disciplina y la duración para ver la XP que recibirá ${skill.name}.`;
   }
 
-  function updateBossXpPreview(type) {
+  function updateWorkoutXpPreview() {
+    const preview = $('#workoutXpPreview');
+    if (!preview) return;
+    preview.textContent = workoutXpPreviewForForm(preview.closest('form'));
+  }
+
+  function updateWorkoutEditPreview() {
+    const form = $('#workoutEditForm');
+    const preview = form ? form.querySelector('#editWorkoutPreview') : null;
+    if (!form || !preview) return;
+    preview.textContent = `Al guardar: ${workoutXpPreviewForForm(form)}`;
+  }
+
+  function updateBossXpPreview() {
+    const form = $('#bossForm');
     const preview = $('#bossXpPreview');
-    if (preview) preview.textContent = bossXpPreviewText(type);
+    if (!form || !preview) return;
+    const type = String(form.elements.namedItem('type')?.value || 'otro');
+    const xp = parseIntStrict(form.elements.namedItem('xp')?.value);
+    const status = String(form.elements.namedItem('status')?.value || 'pendiente');
+    const skillId = String(form.elements.namedItem('skill')?.value || '');
+    const fallbackXp = BOSS_TYPES[type] ? BOSS_TYPES[type].xp : 0;
+    preview.textContent = bossXpPreviewText(type, xp === null ? fallbackXp : xp, status, skillId);
   }
 
   /* ============================================================
@@ -5216,7 +6484,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
   }
 
   function importSummary(imported) {
-    const totalXp = SKILLS.reduce((sum, skill) => sum + (Number(imported.skills[skill.id] && imported.skills[skill.id].xp) || 0), 0);
+    const totalXp = Object.values(imported.skills).reduce((sum, entry) => sum + (Number(entry && entry.xp) || 0), 0);
     return [
       ['XP total', `${formatNum(totalXp)} XP`],
       ['Días con checklist', formatNum(Object.keys(imported.daily).length)],
@@ -5272,6 +6540,7 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
         ensureDay(todayStr());
         historyFilter = 'all';
         historyLimit = HISTORY_PAGE;
+        questHorizonFilter = 'all';
         checkAchievements();
         saveState();
         renderHeader();
@@ -5305,6 +6574,21 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       case 'open-skill':
         openSkillDialog(target.dataset.skillId);
         break;
+      case 'skill-add':
+        openNewSkillDialog();
+        break;
+      case 'manage-skills':
+        openSkillsDialog();
+        break;
+      case 'rename-skill':
+        renameSkillFromDialog(target.dataset.skillId);
+        break;
+      case 'delete-skill':
+        requestDeleteSkill(target.dataset.skillId);
+        break;
+      case 'confirm-delete-skill':
+        deleteSkill(target.dataset.skillId);
+        break;
       case 'quick-xp':
         handleQuickXp(target);
         break;
@@ -5323,8 +6607,24 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       case 'daily-today':
         changeDailyDate(todayStr());
         break;
+      case 'weekly-add':
+        addWeeklyHabit();
+        break;
+      case 'weekly-delete':
+        deleteWeeklyHabit(target.dataset.weeklyId);
+        break;
+      case 'weekly-toggle-day':
+        toggleWeeklyDay(target.dataset.weeklyId, Number(target.dataset.day));
+        break;
+      case 'weekly-apply-day':
+        applyWeeklyTemplateToDay();
+        break;
       case 'quest-add':
         openQuestDialog();
+        break;
+      case 'quest-horizon-filter':
+        questHorizonFilter = ['all', ...QUEST_HORIZON_ORDER].includes(target.dataset.horizon) ? target.dataset.horizon : 'all';
+        renderQuestsPanel();
         break;
       case 'add-milestone':
         addMilestone(target.dataset.questId);
@@ -5353,8 +6653,14 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       case 'workout-delete':
         requestDeleteWorkout(target.dataset.workoutId);
         break;
+      case 'workout-edit':
+        openWorkoutDialog(target.dataset.workoutId);
+        break;
       case 'boss-delete':
         requestDeleteBossEntry(target.dataset.bossId);
+        break;
+      case 'boss-edit':
+        openBossDialog(target.dataset.bossId);
         break;
       case 'history-filter':
         historyFilter = ['all', 'xp', 'achievement'].includes(target.dataset.filter) ? target.dataset.filter : 'all';
@@ -5414,7 +6720,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       bookForm: handleBookSubmit,
       questForm: handleQuestSubmit,
       workoutForm: submitWorkoutForm,
-      bossForm: submitBossForm
+      workoutEditForm: handleWorkoutEditSubmit,
+      bossForm: submitBossForm,
+      addSkillForm: handleAddSkillSubmit
     };
     const handler = handlers[form.id];
     if (!handler) return;
@@ -5436,8 +6744,9 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       if (error && !error.hidden) setFormError(form, '');
     }
     if (target.id === 'skillAmount') updateSkillPreview();
-    else if (target.id === 'workoutMinutes') updateWorkoutXpPreview(target.value);
-    else if (target.id === 'bossType') updateBossXpPreview(target.value);
+    else if (target.id === 'workoutMinutes') updateWorkoutXpPreview();
+    else if (target.id === 'editWorkoutMinutes' || target.id === 'editWorkoutKind') updateWorkoutEditPreview();
+    else if (form && form.id === 'bossForm') updateBossXpPreview();
     if (form && form.id === 'bookForm') updateBookPreview(form);
   }
 
@@ -5459,12 +6768,42 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
       changeDailyDate(target.value);
       return;
     }
+    if (target.id === 'workoutKind') {
+      updateWorkoutXpPreview();
+      return;
+    }
+    if (target.id === 'editWorkoutKind') {
+      updateWorkoutEditPreview();
+      return;
+    }
+    if (target.id === 'bossType' && target.form && target.form.id === 'bossForm') {
+      const form = target.form;
+      const meta = BOSS_TYPES[target.value];
+      const previous = BOSS_TYPES[form.dataset.lastType];
+      if (meta) {
+        const xpField = form.elements.namedItem('xp');
+        if (xpField && (xpField.value === '' || Number(xpField.value) === (previous ? previous.xp : NaN))) xpField.value = meta.xp;
+        const skillField = form.elements.namedItem('skill');
+        if (skillField && (!previous || skillField.value === previous.skill || !skillField.value)) skillField.value = meta.skill;
+        form.dataset.lastType = target.value;
+      }
+      updateBossXpPreview();
+      return;
+    }
+    if (target.form && target.form.id === 'bossForm') {
+      updateBossXpPreview();
+      return;
+    }
     if (target.matches('[data-mission-check]')) {
       toggleMission(target.dataset.missionId, target.checked);
       return;
     }
     if (target.matches('[data-mission-field]')) {
       updateMissionField(target.dataset.missionId, target.dataset.missionField, target.value);
+      return;
+    }
+    if (target.matches('[data-weekly-field]')) {
+      updateWeeklyField(target.dataset.weeklyId, target.dataset.weeklyField, target.value);
       return;
     }
     if (target.matches('[data-milestone-check]')) {
@@ -5482,7 +6821,13 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
 
   function handleKeyDown(event) {
     const target = event.target;
-    if (!(target instanceof Element) || !target.matches('.tab')) return;
+    if (!(target instanceof Element)) return;
+    if (target.matches('[data-skill-name-input]') && event.key === 'Enter') {
+      event.preventDefault();
+      renameSkillFromDialog(target.dataset.skillId);
+      return;
+    }
+    if (!target.matches('.tab')) return;
     const currentIndex = TAB_IDS.indexOf(target.dataset.tab);
     if (currentIndex < 0) return;
     let nextIndex = null;
@@ -5503,12 +6848,21 @@ dialog.modal::backdrop { background: rgba(4, 3, 2, .8); backdrop-filter: blur(3p
     document.addEventListener('input', handleInput);
     document.addEventListener('change', handleChange);
     document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('toggle', event => {
+      if (event.target instanceof Element && event.target.matches('.weekly-template')) {
+        weeklyPanelOpen = event.target.open;
+      }
+    }, true);
 
     if (dialog) {
       dialog.addEventListener('click', event => {
         if (event.target === dialog) closeDialog();
       });
       dialog.addEventListener('close', () => {
+        // Si el diálogo se ha reabierto antes de que llegue este evento (por
+        // ejemplo, una confirmación abierta desde el gestor de habilidades),
+        // no hay que vaciar el contenido nuevo.
+        if (dialog.open) return;
         pendingConfirm = null;
         dialog.innerHTML = '';
         dialog.className = 'modal';
